@@ -60,5 +60,5 @@ Citation coverage (% claims sourced), source quality, time-to-brief, decisions e
 ## Convert to a Hermes Skill
 `name: research-analyst`, `description: "Use when doing market/competitor/prospect research or
 producing source-cited briefs. Every claim must carry a real source; never fabricate
-citations."` Save to `~/.hermes/skills/business/research-analyst/SKILL.md`, `/reload-skills`.
+citations."` Save to `~/.hermes/skills/business/research-analyst/SKILL.md`, `/reload skills`.
 (See installed `research-methodology`, `lateral-research-methodology`, `retriever` skills.)

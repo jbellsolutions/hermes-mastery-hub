@@ -1,0 +1,10 @@
+# One-Person Business Team — `sales` (Hermes Mastery Hub v3.0.0)
+# Install:  hermes profile install <path-or-git-url>/team/agents/sales --name sales --alias
+# Update:   hermes profile update sales
+name: sales
+version: 3.0.0
+description: "Sales & Outbound: lead lists with research, personalized sequences, follow-ups, call prep and proposals. Every send needs owner approval and QA review."
+author: Hermes Mastery Hub
+license: MIT
+hermes_requires: ">=1.0.0"
+env_requires: []

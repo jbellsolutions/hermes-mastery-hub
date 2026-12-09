@@ -59,4 +59,4 @@ by hand. Walkthrough: `../examples/01-lead-to-payment.md`.
 Use `../templates/SKILL.md`. `name: operator`,
 `description: "Use when triaging inbound business items, running daily standups, or
 coordinating lead→payment for a small business."` Save to
-`~/.hermes/skills/business/operator/SKILL.md`, `/reload-skills`, test the trigger.
+`~/.hermes/skills/business/operator/SKILL.md`, `/reload skills`, test the trigger.

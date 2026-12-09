@@ -1,0 +1,10 @@
+# One-Person Business Team — `builder` (Hermes Mastery Hub v3.0.0)
+# Install:  hermes profile install <path-or-git-url>/team/agents/builder --name builder --alias
+# Update:   hermes profile update builder
+name: builder
+version: 3.0.0
+description: "Builder: turns repeated work into skills, routines, MCP connections, plugins and scripts, with tests. Merges, deploys and production changes need the owner."
+author: Hermes Mastery Hub
+license: MIT
+hermes_requires: ">=1.0.0"
+env_requires: []

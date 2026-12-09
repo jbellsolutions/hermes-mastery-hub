@@ -11,7 +11,7 @@ These eight use-case cards apply the same discipline as the business roles: hone
 5. [Travel Planner](travel-planner.md) — research and itineraries; booking stays with you.
 6. [Home & Family](home-and-family.md) — shared logistics, maintenance, shopping drafts.
 7. [Personal Finance Review](personal-finance-review.md) — read-only organization and summaries, not financial advice.
-8. [Always-On Personal Agent](always-on-personal-agent.md) — host your personal profile on a Mac mini, VPS, cloud computer or Hermes Cloud (new in v2).
+8. [Always-On Personal Agent](always-on-personal-agent.md) — host your personal agent (CLI: profile) on a Mac mini, VPS, cloud computer or Hermes Cloud (new in v2).
 
 ## Universal safety rules
 
@@ -25,4 +25,4 @@ Run the complete guided scenario in [`../examples/08-personal-life-os.md`](../ex
 
 ## Convert one into a skill
 
-Use [`../templates/SKILL.md`](../templates/SKILL.md), save it to `~/.hermes/skills/personal/<name>/SKILL.md`, run `/reload-skills`, and test its trigger. Start with one use case rather than enabling everything at once.
+Use [`../templates/SKILL.md`](../templates/SKILL.md), save it to `~/.hermes/skills/personal/<name>/SKILL.md`, run `/reload skills`, and test its trigger. Start with one use case rather than enabling everything at once.

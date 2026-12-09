@@ -16,11 +16,12 @@ with a design center that is different in four ways that matter for this hub.
    the business use cases in this hub — your roles literally become skills the agent owns.
 
 2. **Persistent memory across sessions.** It remembers who you are, your preferences,
-   environment details, and lessons learned. Pluggable backends (built-in, Honcho, Mem0).
+   environment details, and lessons learned. Pluggable backends: the built-in memory plus provider plugins
+   (Honcho, Mem0, Hindsight, Supermemory, ByteRover and others install from the plugin catalog).
 
 3. **Multi-platform gateway.** The *same* agent runs on Telegram, Discord, Slack, WhatsApp,
    iMessage, Signal, Matrix, Teams, Email, SMS and more — with full tool access, not just
-   chat. This is what let the Mom-n-Pop hackathon team run a real business over Telegram.
+   chat. One gateway per machine serves every agent you run there. This is what let the Mom-n-Pop hackathon team run a real business over Telegram.
 
 4. **Provider-agnostic.** Swap models/providers mid-workflow with `hermes model` — no code
    changes. 20+ providers (Nous Portal, OpenRouter, Anthropic, OpenAI, Google, DeepSeek,
@@ -29,15 +30,19 @@ with a design center that is different in four ways that matter for this hub.
 ## Surfaces (the same agent core, many front doors)
 
 - **CLI / TUI** — `hermes` (interactive), `hermes --oneshot "..."` (one-shot)
-- **Native desktop app** — `hermes desktop` (alias `hermes gui`)
-- **Web dashboard** — `hermes dashboard` (admin panel + embedded chat)
+- **Native desktop app** — `hermes desktop` (alias `hermes gui`). In 1.0 the redesigned Desktop is the default: a
+  navigation rail (Chats, Agents, Connections, Capabilities, Library, Routines, Settings); classic layout is one switch
+  away at Settings -> Appearance.
+- **Webapp** — `hermes webapp` serves the same workspace from your own gateway (off by default). `hermes dashboard`
+  still works but is deprecated in favor of the Webapp and Desktop.
 - **Gateway** — `hermes gateway run` (messaging platforms)
 - **ACP server** — `hermes acp` (VS Code / Zed / JetBrains)
 - **OpenAI-compatible proxy** — `hermes proxy` (point Aider/Cline/Codex at your OAuth model)
 
 ## Where it runs
 
-Six terminal backends: **local, Docker, SSH, Singularity, Modal, Daytona**. Modal and
+Terminal backends: **local, Docker, SSH, Modal, Daytona, Vercel Sandbox**, plus plugin backends (Singularity is a
+plugin as of 1.0). Modal and
 Daytona give serverless persistence — the environment hibernates when idle and wakes on
 demand. Practical translation: you can run an always-on business agent on a $5 VPS, talk to
 it from your phone over Telegram, and it keeps working while your laptop is closed.
@@ -53,7 +58,7 @@ it from your phone over Telegram, and it keeps working while your laptop is clos
 Everything else in `reference/` unpacks one piece of that model. Read them in order:
 
 - `02-installation-and-setup.md` — get a working agent
-- `03-configuration-and-profiles.md` — models, toolsets, profiles, security toggles
+- `03-configuration-and-profiles.md` — models, toolsets, agents (CLI: profiles), security toggles
 - `04-skills-system.md` — the learning loop and how to author skills
 - `05-memory-and-learning-loop.md` — memory, session search, curator
 - `06-gateway-and-messaging.md` — run it on Telegram/Discord/Slack
@@ -63,6 +68,9 @@ Everything else in `reference/` unpacks one piece of that model. Read them in or
 - `10-multi-agent-control-room.md` — scale from one agent to a team
 - `11-best-practices.md` — the operating doctrine
 - `12-troubleshooting.md` — when things break
+
+Then the 1.0-era files: `14` (July to October changes), `20-whats-new-in-1.0.md` (v0.21.7 to v1.0.0), `15` (agents),
+`16` (deployment), `17` (teams), `18` (plugins and MCP), `19` (dos and don'ts).
 
 ## UNVERIFIED / out of scope
 

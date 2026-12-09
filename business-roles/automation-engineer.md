@@ -10,7 +10,7 @@ recurring ones, wire event triggers and external tools, and keep everything back
 documented — never automating something that hasn't worked manually first.
 
 ## Best Uses
-- Turning a repeated workflow into a `SKILL.md` (Markdown + YAML) + `/reload-skills`.
+- Turning a repeated workflow into a `SKILL.md` (Markdown + YAML) + `/reload skills`.
 - Creating cron jobs for reports/backups/follow-ups (`hermes cron ...`).
 - Wiring webhooks for event-driven runs (`hermes webhook ...`).
 - Configuring MCP servers to add external capabilities (`mcp_servers` in config).
@@ -62,4 +62,4 @@ unapproved destructive actions.
 `name: automation-engineer`, `description: "Use when converting proven workflows into skills,
 creating cron jobs, wiring webhooks/MCP, or maintaining backups and the agent OS (destructive
 actions gated; automate only after manual works)."` Save to
-`~/.hermes/skills/business/automation-engineer/SKILL.md`, `/reload-skills`.
+`~/.hermes/skills/business/automation-engineer/SKILL.md`, `/reload skills`.

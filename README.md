@@ -1,57 +1,76 @@
 # Hermes Mastery Hub
 
-A verified reference library, weekend course + 30-day daily track, real case studies, and a 13-role
-business agent library for **Hermes Agent** by Nous Research — built to be *fed to your own Hermes
-agent* so it can coach you from beginner to top-tier operator.
+A 14-day course and a ready-to-install **one-person business team** for **Hermes Agent 1.0** by Nous Research,
+plus a cited reference library, a 13-role business library, case studies and templates. It is built to be *fed to
+your own Hermes agent*, so the agent coaches you while you build.
 
-> **v2.0.0 (2026-10-12) targets Hermes v0.21.7.** Upgrading from v1.0 (Hermes v0.18.0)? Start with
-> [`reference/14-whats-new-since-july.md`](reference/14-whats-new-since-july.md) — several v1.0 defaults are now wrong.
-> See [`CHANGELOG.md`](CHANGELOG.md).
-
-> **This hub is designed to be loaded by an agent, not just read by a human.** Copy it into
-> your skills directory and let Hermes walk you through it step by step.
+> **v3.0.0 (2026-12-09) targets Hermes Agent v1.0.0 "Olympus"**, the first release out of beta. In 1.0, profiles
+> are called **agents**, Hermes stays on (starts at login, restarts politely), and teams get gateway-run group chats,
+> an Inbox for routines and crash-proof subagents. Coming from hub v2? Read
+> [`reference/20-whats-new-in-1.0.md`](reference/20-whats-new-in-1.0.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Quick start
 
 ```bash
-# 1. clone the public hub into your skill directory
+# 1. clone the hub into your skills directory
 mkdir -p ~/.hermes/skills
-git clone https://github.com/jbellsolutions/hermes-mastery-hub.git \
-  ~/.hermes/skills/hermes-mastery-hub
+git clone https://github.com/jbellsolutions/hermes-mastery-hub.git ~/.hermes/skills/hermes-mastery-hub
 
 # 2. start a session with the hub loaded
 hermes --skills hermes-mastery-hub
 ```
-Then say: **"Be my Hermes coach. Start the weekend bootcamp."**
+Then say: **"Be my Hermes coach. Start day 1."**
 
-If you already have the repository locally, copy that directory into
-`~/.hermes/skills/hermes-mastery-hub` instead.
+Want the team now? With Hermes ≥ 1.0.0:
+```bash
+~/.hermes/skills/hermes-mastery-hub/team/install.sh --dry-run   # see what it runs
+~/.hermes/skills/hermes-mastery-hub/team/install.sh             # chief research growth sales inbox ops builder qa
+```
 
-The skill instructs the agent to read `agent-feed/HERMES_COACH_PROMPT.md`, verify setup, and
-teach one step at a time while gating external side effects. Actual adherence depends on the
-active model, installed Hermes version, available tools, and your approval discipline.
+## The course: 7 or 14 days
+
+| Path | You finish with |
+|---|---|
+| **Fast path, days 1–7** | Hermes 1.0 always on; a Chief of Staff on your phone; a QA agent; your first specialist working Kanban cards; shared skills; a daily brief |
+| **Full course, days 1–14** | All eight agents; tools connected per agent; a real revenue workflow and a content engine; guardrails tested; backups restored; the team packaged to install fresh |
+
+Start at [`course/README.md`](course/README.md).
+
+## The one-person business team
+
+| Agent | Job |
+|---|---|
+| `chief` | Chief of Staff and orchestrator; the only agent that talks to you by default |
+| `research` | Source-cited research |
+| `growth` | Positioning and content |
+| `sales` | Lists, outbound, proposals |
+| `inbox` | Email and client success |
+| `ops` | Invoices (drafted), reconciliation, scorecard |
+| `builder` | Skills, routines, integrations |
+| `qa` | Independent verifier on a different model |
+
+See [`team/README.md`](team/README.md) and [`team/ROSTER.md`](team/ROSTER.md).
 
 ## What's inside
 
 | Folder | What it is |
 |---|---|
-| `reference/` | 20 grounded docs: `00`–`13` foundations, plus **14 what's new · 15 profiles · 16 deployment · 17 teams · 18 extension map · 19 edge cases & do/don't** |
+| `course/` | 14 daily lessons (Learn → Do → Check → Artifact); days 1–7 are the fast path |
+| `team/` | The eight-agent team: roster, workflows, connections map, one distribution per agent, shared starter skills, installer |
+| `reference/` | 21 grounded docs, including **20 what's new in 1.0** (cited, with course corrections and default changes) |
+| `business-roles/` | 13 deep role cards, mapped onto the eight agents |
+| `personal-use-cases/` | 8 personal patterns |
 | `case-studies/` | Mom-n-Pop small business, multi-agent Control Room, Master Class study guide |
-| `business-roles/` | 13 role cards: operator, marketer, cold-email, sales, media-buyer, copywriter, email-reply, customer-success, finance-ops, research-analyst, automation-engineer, founder-chief-of-staff, orchestrator |
-| `personal-use-cases/` | 8 personal patterns: chief of staff, life admin, inbox, learning, travel, home/family, finance review, always-on personal agent |
-| `course/` | 12 modules, `weekend-roadmap.md`, and `daily-track.md` (30 one-a-day lessons) |
-| `templates/` | copy-paste SKILL.md, role-card, task-brief, approval-gate, workflow-map, business-intake, **profile-distribution/** |
-| `maintenance/` | the weekly procedure for keeping the hub current with Hermes releases |
-| `examples/` | 8 hub-designed, approval-gated workflow walkthroughs |
-| `agent-feed/` | everything the agent reads to run as your coach |
+| `examples/` | 8 approval-gated workflow walkthroughs |
+| `templates/` | SKILL.md, role card, task brief, approval gate, workflow map, business intake, agent distribution |
+| `maintenance/` | The weekly procedure for keeping the hub current with Hermes releases |
+| `agent-feed/` | Everything the agent reads to run as your coach |
 
 ## Honest expectation setting
 
-You set the goal "top 1% Hermes user by the weekend." The truthful version this hub holds you
-to: **in a focused weekend you build the operating system of a top-tier user** — a working
-setup, a gateway you talk to from your phone, 3+ approval-gated business workflows, your first
-custom skills, and a roadmap. Reading informs you; *running real workflows* is what makes the
-agent (and you) elite. The hub is the fast-path scaffold; the compounding is yours to earn.
+The goal is "top 1% Hermes operator." The truthful version: **in 7 days you build the operating core of a top-tier
+user; in 14 you run a one-person business on an agent team.** Reading informs you; *running real workflows* is what
+makes the agents (and you) elite. The hub is the fast path; the compounding is yours to earn.
 
 ## The five doctrines (from the source repos + docs)
 

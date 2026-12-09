@@ -1,6 +1,6 @@
 # 06 — Gateway & Messaging Platforms
 
-*Source: installed `hermes-agent` skill v2.3.0, official README, Mom-n-Pop case study. Verify with `hermes gateway --help` and the [Messaging docs](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/).*
+*Targets Hermes v1.0.0. Source: official docs at tag v1.0.0, Mom-n-Pop case study. Verify with `hermes gateway --help` and the [Messaging docs](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/).*
 
 The gateway is what lets the *same* agent run on messaging platforms with full tool access.
 This is the backbone of every business use case: the Mom-n-Pop team ran a real service
@@ -15,12 +15,17 @@ hermes gateway install     # install as a background service
 hermes gateway start/stop/restart/status
 ```
 
+**One gateway per machine (1.0).** A single multiplexing gateway serves every agent (CLI: profile) on the machine; each agent keeps its own bot tokens, allowlists, cron jobs and sessions. `hermes update` folds old per-agent gateways in (`hermes gateway migrate`). New installs run Hermes in the background at login; adding a bot token or turning a channel on connects within seconds with no restart, and changing a setting restarts only that adapter. `/mute` silences one chat until you send `/mute` again (slash commands keep working).
+
 ## Supported platforms (20+)
 
 Telegram, Discord, Slack, WhatsApp (Baileys bridge + official Business Cloud API), iMessage
 (Photon — `hermes photon setup`), Signal, Email, SMS, Matrix, Mattermost, Microsoft Teams,
-LINE, SimpleX, ntfy, Google Chat, Home Assistant, DingTalk, Feishu, WeCom, Weixin, Raft,
-API Server, Webhooks. Open WebUI connects via the API Server adapter.
+LINE, SimpleX, ntfy, Google Chat, Home Assistant, Raft, API Server, Webhooks, and A2A. Open WebUI connects via the API Server adapter.
+
+**Now plugins (1.0):** Feishu/Lark, Weixin, QQ Bot, DingTalk, WeCom and Yuanbao are installed as plugins
+(`hermes plugins install feishu|weixin|qqbot|dingtalk|wecom|yuanbao`). Homes that already used them were migrated
+automatically; a home that only set one up in `.env` gets a notice.
 
 ## The Telegram path (recommended first gateway)
 
@@ -38,9 +43,11 @@ Telegram is the lowest-friction, most-reliable starting platform (it's what the 
 /approve /deny        Approve or deny a pending command (this is your money guardrail)
 /restart              Restart the gateway
 /sethome              Set current chat as home channel
-/platforms (/gateway) Show platform connection status
+/platforms           Show platform connection status (the old /gateway name is retired)
 /topic                Telegram DM topic sessions
-/status /commands     Session info / browse all commands
+/mute                 Silence this chat until you send /mute again
+/yolo                 Skip approvals; turning it ON here needs a gateway admin and a private chat
+/status /help         Session info / browse all commands (/commands is retired into /help)
 ```
 
 ## Approval over chat (the whole business pattern)

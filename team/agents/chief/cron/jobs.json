@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "id": "team-morning-brief",
+      "name": "Morning brief",
+      "schedule": "0 7 * * 1-5",
+      "deliver": "inbox",
+      "prompt": "Morning brief for the owner, one message: shipped since the last brief, in flight, blocked (with the one thing needed), decisions needed (each with your recommended answer), spend so far this week. Read the Kanban board and the ops scorecard; cite card ids."
+    },
+    {
+      "id": "team-weekly-review",
+      "name": "Weekly review",
+      "schedule": "0 16 * * 5",
+      "deliver": "inbox",
+      "prompt": "Weekly review: numbers vs goals from the ops scorecard, what shipped, what stalled and why, what to stop, and one automation proposal from builder. Keep it to one screen."
+    }
+  ]
+}

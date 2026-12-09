@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "id": "ops-weekly-scorecard",
+      "name": "Weekly scorecard",
+      "schedule": "0 15 * * 5",
+      "deliver": "bot-chat:chief",
+      "prompt": "Build the weekly scorecard from records only (payments, invoices, pipeline, Kanban, hermes insights per agent): cash collected, invoices outstanding, pipeline by stage, content shipped, cards done/blocked, spend per agent. Flag anything that doesn't reconcile, with record ids."
+    }
+  ]
+}

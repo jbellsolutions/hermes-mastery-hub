@@ -1,5 +1,11 @@
 # 14 — What's New Since the v1.0 Snapshot (v0.18.0 → v0.21.7)
 
+> **Scope note.** This file covers **July → October 2026** (v0.18.0 → v0.21.7) and is kept as history. Where it says
+> "v1.0 hub" it means the first edition of this course, built on v0.18.0, not Hermes v1.0.0. For everything from v0.21.7
+> to Hermes **v1.0.0 "Olympus" (2026-12-08)** read [`20-whats-new-in-1.0.md`](20-whats-new-in-1.0.md) instead. Several
+> defaults listed below changed again in 1.0 (for example `delegation.max_iterations`, `prompt_caching.cache_ttl` and
+> `sessions.auto_prune`).
+
 *Source: GitHub release pages for every tag from v2026.7.7 to v0.21.7, `hermes_cli/config_migrations.py`,
 and a docs diff of `website/docs/` between tag `v2026.7.1` and `main` on 2026-10-12. See `../SOURCE_LOCK.md`.*
 

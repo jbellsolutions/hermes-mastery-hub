@@ -1,0 +1,10 @@
+# One-Person Business Team — `research` (Hermes Mastery Hub v3.0.0)
+# Install:  hermes profile install <path-or-git-url>/team/agents/research --name research --alias
+# Update:   hermes profile update research
+name: research
+version: 3.0.0
+description: "Researcher: source-cited research on markets, prospects, accounts, competitors and tools; fact checks for other agents. Read-only; never contacts anyone."
+author: Hermes Mastery Hub
+license: MIT
+hermes_requires: ">=1.0.0"
+env_requires: []

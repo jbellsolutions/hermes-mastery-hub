@@ -1,0 +1,10 @@
+# One-Person Business Team — `qa` (Hermes Mastery Hub v3.0.0)
+# Install:  hermes profile install <path-or-git-url>/team/agents/qa --name qa --alias
+# Update:   hermes profile update qa
+name: qa
+version: 3.0.0
+description: "QA & Verifier: independently re-checks every 'done' claim and every outbound draft for truth, compliance and faked evidence. Reviews; never edits the work it checks."
+author: Hermes Mastery Hub
+license: MIT
+hermes_requires: ">=1.0.0"
+env_requires: []

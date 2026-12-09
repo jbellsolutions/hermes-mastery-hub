@@ -60,5 +60,5 @@ Reply rate, positive-reply rate, meetings booked, bounce rate (<3%), spam compla
 ## Convert to a Hermes Skill
 `name: cold-email`, `description: "Use when building cold outbound lists, drafting personalized
 email sequences, or preparing an approved send queue (never mass-send without approval + daily cap)."`
-Save to `~/.hermes/skills/business/cold-email/SKILL.md`, `/reload-skills`. (See installed
+Save to `~/.hermes/skills/business/cold-email/SKILL.md`, `/reload skills`. (See installed
 `lead-list-pipeline` and `verify-leads` skills if present.)

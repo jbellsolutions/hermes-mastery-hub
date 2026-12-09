@@ -1,6 +1,6 @@
 # 08 — Native MCP (connect external tool ecosystems)
 
-*Source: installed `hermes-agent` skill reference `native-mcp.md`. Verify with `hermes mcp --help`.*
+*Targets Hermes v1.0.0. Source: `website/docs/user-guide/features/mcp.md` and `reference/cli-commands.md` at tag v1.0.0. Verify with `hermes mcp --help`.*
 
 Hermes has a **built-in MCP client**. Point it at MCP servers in config; on startup it
 connects, discovers their tools, and exposes them as first-class tools alongside `terminal`,
@@ -36,7 +36,15 @@ mcp_servers:
 ```
 
 Also usable: `hermes mcp add NAME --url/--command`, `hermes mcp list`, `hermes mcp test NAME`,
-`hermes mcp configure NAME`. Adding/removing servers requires a restart (or `/reload-mcp`).
+`hermes mcp configure NAME`, `hermes mcp login NAME` (re-authenticate OAuth). After adding or removing servers run `/reload mcp` (or restart).
+
+**Interactive picker (1.0):** `/mcp` in the CLI, or a bare `hermes mcp`, opens a picker over configured and plugin MCP
+servers: toggle individual tools live without reconnecting, reconnect, enable/disable a server, authenticate or
+deauthenticate OAuth. Desktop's Connections page does the same. Servers marked `trust: untrusted` need approval even for
+"read-only" tools.
+
+**Running Hermes as an MCP server** moved to a plugin: `hermes plugins install mcp-serve`, then `hermes mcp-serve`
+(the old `hermes mcp serve` just prints the new spelling).
 
 ## Tool naming
 

@@ -50,5 +50,5 @@ A single, end-to-end, approval-gated task that proves the role works. Link to an
 2. Set `name: <role-name>`, write a "Use when …" `description`, add `tags`.
 3. Paste Mission → Approval Gates → Example Prompts into the body (Overview / Flow / Patterns).
 4. Save to `~/.hermes/skills/business/<role-name>/SKILL.md`.
-5. Run `/reload-skills`, then test the trigger phrasing.
+5. Run `/reload skills`, then test the trigger phrasing.
 6. Patch the skill with any pitfall you hit while running the first workflow.

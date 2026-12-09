@@ -45,13 +45,13 @@ hermes skills publish PATH    # publish your own to the registry
 hermes skills tap add REPO    # add a GitHub repo as a skill source
 ```
 
-In-session: `/skill <name>` loads one; `/skills` searches/installs; `/reload-skills`
+In-session: `/<skill-name>` loads one; `/skills` searches/installs; `/reload skills`
 re-scans `~/.hermes/skills/` after you add files.
 
-**New since v1.0:** `/learn <dir|url|notes>` writes a skill from material; chain up to 5 skills (`/a /b do X`);
+**Newer features:** `/learn <dir|url|notes>` writes a skill from material; chain up to 5 skills (`/a /b do X`);
 `hermes bundles` (one command loads several skills); `requires_apps:` frontmatter; project-local skills that load only
 after `hermes skills trust`; `skills.external_dirs` / `skills.create_dir` for a **shared team skill folder**; install-time
-security scans. Full map: `18-plugins-mcp-and-extension-map.md`.
+security scans. In 1.0 the bundled skill set was trimmed (Word, PowerPoint and Excel merged into one `microsoft-office` skill), `skills.index_desc_limit` controls how much of each description the model sees, and the **Curator** (`hermes curator run --dry-run`, `hermes curator lock`) archives idle agent-created skills without ever deleting them. The Desktop catalog of plugins and skills is now called **Hermes Market**. Full map: `18-plugins-mcp-and-extension-map.md`.
 
 ## Installing a whole pack (how the case-study repos are used)
 
@@ -98,4 +98,4 @@ and writing-quality principles.
 This is the payoff. Each file in `business-roles/` ends with "convert this into a Hermes
 skill" instructions: take the role's mission + allowed/forbidden work + approval gates +
 example prompts, drop them into `../templates/SKILL.md`, save under
-`~/.hermes/skills/business/<role>/SKILL.md`, and `/reload-skills`. Now the agent *is* that role.
+`~/.hermes/skills/business/<role>/SKILL.md`, and `/reload skills`. Now the agent *is* that role.

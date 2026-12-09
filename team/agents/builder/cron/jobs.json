@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "id": "builder-hermes-update-check",
+      "name": "Hermes weekly update check",
+      "schedule": "0 10 * * 1",
+      "deliver": "bot-chat:chief",
+      "prompt": "Run the hermes-mastery-hub maintenance/WEEKLY_UPDATE_CHECK.md procedure: new Hermes releases since the last check, breaking changes, and what in our agents' config or skills needs to change. Propose changes as a Kanban card for qa review; change nothing live."
+    }
+  ]
+}

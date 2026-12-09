@@ -1,12 +1,12 @@
 # 09 — Cron & Durable Background Systems
 
-*Source: installed `hermes-agent` skill v2.3.0. Verify with `hermes cron --help`.*
+*Targets Hermes v1.0.0. Source: `user-guide/features/cron.md`, `loops.md`, `delegation.md`, `kanban.md` at tag v1.0.0. Verify with `hermes cron --help`.*
 
 Four systems run alongside the main conversation loop. Know which one to reach for.
 
 ## Cron (durable scheduled jobs) — the always-on backbone
 
-Survives restarts. This is how a business agent sends a daily pipeline report, runs a nightly
+In the Desktop and Webapp, cron jobs are called **Routines** (the rail item "Routines" is a create/edit/pause page over plain cron jobs, so `hermes cron list` shows them too; the agent-side tool is `cronjob_manage`). Survives restarts. This is how a business agent sends a daily pipeline report, runs a nightly
 backup, or polls Stripe for unpaid invoices — unattended.
 
 ```bash
@@ -15,6 +15,8 @@ hermes cron create "0 9 * * *"         # daily 9am; also "30m", "every 2h", ISO 
 hermes cron edit ID                    # schedule / prompt / delivery
 hermes cron pause|resume|run|remove ID
 hermes cron status
+hermes cron runs / incidents / doctor   # history, failures, diagnostics
+hermes pause | hermes resume           # global emergency stop (no new cron fires, kanban dispatch or gateway turns)
 ```
 
 Per-job knobs that matter: `skills` (preload), `model`/`provider` override, `script`
@@ -24,7 +26,10 @@ watchdog), `context_from` (chain job A's output into job B), `workdir` (run in a
 
 **Delivery reality check:** a cron job only *messages* you if its `deliver` targets a
 gateway-connected platform (e.g. `telegram`, `all`). A CLI/TUI-scheduled job with default
-delivery is saved but not pushed into your terminal.
+delivery is saved but not pushed into your terminal. **Inbox (1.0):** a job created in a Desktop or Webapp chat now delivers to
+the **Inbox** by default (`deliver: "inbox"`): each run's own session is filed with an unread badge and a notification, and
+replying turns it into a normal chat. It no longer posts a note into the chat that created it. Other tokens include
+`bot-chat`, `bot-chat:<agent>` and comma lists.
 
 **Business examples:**
 - Daily pipeline summary → Telegram at 8am (`crm-lite` weekly-report pattern).
@@ -34,12 +39,14 @@ delivery is saved but not pushed into your terminal.
 ## Delegation (`delegate_task`) — parallel subagents
 
 Spawn an isolated subagent with its own context + terminal. Single or batch (parallel, capped
-by `delegation.max_concurrent_children`, **default 10** since v0.21). **Async by default**: the call
+by `delegation.max_concurrent_children`, **default 10**). **Async by default**: the call
 returns a handle and the child's result re-enters the conversation when done. Steer or stop live
 children with `delegate_task` `list/steer/stop` or `/agents`. Roles: `leaf` (default, can't
-re-delegate) vs `orchestrator`. **Not durable** — if the parent process exits, the child is
-lost. For work that must outlive the process, use cron or `terminal(background=True,
-notify_on_complete=True)`.
+re-delegate) vs `orchestrator`. **No step cap by default (1.0):** `delegation.max_iterations` is unlimited unless you set
+it. **Resumable, not lost:** each child has a durable record, so a child stopped by a restart, crash, usage limit or
+provider refusal can be continued with `delegate_task(action="continue", subagent_id=..., message=...)` (a still-running
+child is steered instead). `delegation.auto_resume: true` (default off) resumes them automatically. For work that must
+outlive the process on a schedule, use cron or `terminal(background=True, notify_on_complete=True)`.
 
 ## Curator (skill lifecycle) — covered in `04-skills-system.md`
 
@@ -48,20 +55,24 @@ inactivity sweep; the LLM "consolidate overlapping skills" pass is opt-in.
 
 ## Kanban (multi-agent work queue)
 
-Durable SQLite board for multi-profile/multi-worker collaboration. `hermes kanban <init|
+Durable SQLite board for multi-agent (CLI: profile) / multi-worker collaboration. `hermes kanban <init|
 create|assign|link|comment|unblock|watch|tail|runs|diagnostics|swarm>`. The gateway dispatches
 workers; each run ends with `kanban_complete`, `kanban_request_review` or `kanban_block`; the
-orchestrator is woken by `notify+wake` subscriptions. Single-host. Full guide:
+orchestrator is woken by `notify+wake` subscriptions. Single board per host (agents on other machines connect with `hermes peer` or A2A). Full guide:
 `17-teams-and-orchestration.md`.
 
-## New since v1.0: cron upgrades, `/loop`, `/heartbeat`, `/goal`
+## Cron upgrades, `/loop`, `/goal`
 
-- Cron jobs now have **memory and continuity**, per-job reasoning effort, `deliver: bot-chat:<profile>`,
-  `catch_up_missed`, `hermes cron doctor`, and a global `hermes pause`. Jobs can't create jobs unless
+- Cron jobs have **memory and continuity**, per-job reasoning effort, `deliver: bot-chat:<agent>`,
+  `catch_up_missed`, `hermes cron doctor`, a fresh thread per run, and model pinning (`--pin`). Jobs can't create jobs unless
   `cron.allow_agent_scheduling: true`. Unattended approvals default to deny.
-- `/loop` re-runs a prompt on a timer or self-paced (`loops.max_ticks` 100).
-- `/heartbeat` one recurring idle-only prompt per session (min 60s).
-- `/goal` judge-driven loop in one session (`goals.max_turns` 20; the judge fails open).
+- `/loop` re-runs a prompt on a timer or self-paced inside one session (`loops.max_ticks` 100; `--forever` lifts the cap,
+  `--later` skips the immediate first run, `--times N`, `--until <cond>`). **`/heartbeat` and `/hb` are retired into
+  `/loop`**: `/heartbeat every 10m X` is now `/loop 10m X --later --forever`. For overnight or unattended schedules use cron.
+- `/goal` judge-driven loop in one session (`goals.max_turns` 20; the judge fails open). Add deterministic **quality gates**
+  with `/goal gate add <command>` (the command must exit 0 before the goal can complete) and, new in 1.0,
+  `/goal gate add --freeze <path> <command>` so the agent cannot pass a gate by editing the files it checks. On messaging
+  platforms, adding a gate needs a gateway admin.
 
 ## Choosing between them
 
@@ -71,5 +82,5 @@ orchestrator is woken by `notify+wake` subscriptions. Single-host. Full guide:
 | React to an external event | **webhooks** (`07-...`) |
 | Parallelize a bounded subtask now | **delegate_task** |
 | Long autonomous mission | spawn a `hermes` process (see skill's spawning section) |
-| Coordinate a team of agents on one machine | **kanban** + Bot Mode |
+| Coordinate a team of agents on one machine | **kanban** + the Agents view / group chats |
 | Talk to an agent on another machine | **`hermes peer`** or **A2A** |

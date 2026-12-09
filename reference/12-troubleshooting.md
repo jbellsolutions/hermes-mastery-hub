@@ -1,12 +1,12 @@
 # 12 — Troubleshooting
 
-*Source: installed `hermes-agent` skill v2.3.0 (Troubleshooting section) + Mom-n-Pop / Control Room verified pitfalls. Always check `hermes doctor` first.*
+*Targets Hermes v1.0.0. Source: docs at tag v1.0.0 + Mom-n-Pop / Control Room verified pitfalls. Always check `hermes doctor` first.*
 
 ## First moves
 
 ```bash
 hermes doctor            # dependencies + config; add --fix to auto-repair
-hermes status --all      # component status
+hermes status --full      # component status (--deep for slower checks)
 grep -i "error\|failed to send" ~/.hermes/logs/gateway.log | tail -20
 hermes --ignore-rules    # clean-room session: is it your setup or Hermes itself?
 ```
@@ -25,13 +25,14 @@ hermes --ignore-rules    # clean-room session: is it your setup or Hermes itself
 
 - **Tools/skills:** `/reset` (new session) — never mid-conversation (protects prompt caching).
 - **Config:** gateway → `/restart`; CLI → exit and relaunch.
-- **MCP:** restart the agent or `/reload-mcp`.
+- **MCP:** `/reload mcp` (or `/mcp` to toggle tools live), or restart the agent.
+- **Skills:** `/reload skills` (the old `/reload-skills` spelling is retired and just prints the new one).
 - **Code changes:** restart the process.
 
 ## Skills not showing
 
 `hermes skills list` (installed?) → `hermes skills config` (platform-enabled?) → load
-explicitly `/skill name` or `hermes --skills name` → `/reload-skills` after adding files manually.
+explicitly `/<skill-name>` or `hermes --skills name` → `/reload skills` after adding files manually.
 
 ## Gateway
 
@@ -40,6 +41,11 @@ explicitly `/skill name` or `hermes --skills name` → `/reload-skills` after ad
 - Dies on SSH logout → `sudo loginctl enable-linger $USER`.
 - Dies on WSL2 close → `systemd=true` in `/etc/wsl.conf`.
 - Crash loop → `systemctl --user reset-failed hermes-gateway`.
+- Webhook sender suddenly gets **404** → it is still signing with the retired body-only `X-Webhook-Signature`; switch to `X-Webhook-Signature-V2` + `X-Webhook-Timestamp` (see `07-webhooks.md`).
+- Chat goes silent → check `/mute` (it silences a chat until you send `/mute` again).
+- Nothing is firing anywhere → check `hermes resume` (a global `hermes pause` stops cron, kanban dispatch and gateway turns).
+- Browser task slow the first time → Chromium is downloaded on first use (`hermes pm install chromium` ahead of time).
+- An unattended job fails on `gh pr merge` or `git push origin main` → by design in 1.0; see `19-edge-cases-dos-and-donts.md`.
 
 ## Business-workflow pitfalls (from the case studies)
 

@@ -40,7 +40,7 @@ Orchestrated path: You → hermes-orchestrator → Task Bus → Specialist → O
 /srv/<agent-name>/data       live Hermes runtime: .env, memory, skills, sessions, crons, logs
 ```
 One Docker container per long-running agent. Never run two gateway processes against the same
-data directory. In Hermes terms, each specialist can be a **profile** (single box, simplest)
+data directory. In Hermes terms, each specialist can be an **agent (CLI: profile)** (single box, simplest)
 or a **container** (isolation, scale).
 
 ## The task bus (orchestrator → specialist handoff)
@@ -61,11 +61,12 @@ Recommended base names: `hermes-orchestrator, hermes-life, hermes-seo, hermes-de
 hermes-cmo, hermes-ops, hermes-finance`. Avoid `main, agent1, bot, assistant, test`.
 
 Those are **Control Room slugs** for containers, data directories, docs, and bot labels.
-Profile names allow hyphens (`^[a-z0-9][a-z0-9_-]{0,63}$`), so `hermes-cmo` works as a profile too.
+Agent (profile) names allow hyphens (`^[a-z0-9][a-z0-9_-]{0,63}$`), so `hermes-cmo` works as an agent name too.
 
-> **Native equivalents now exist (v0.20–0.21):** Bot Mode (named bots + group rooms), the kanban
-> orchestrator, `hermes peer` and A2A, and profile distributions for templating. The Control Room
-> remains a good *documentation and governance* layer on top. See `17-teams-and-orchestration.md`.
+> **Native equivalents now exist (v1.0):** the **Agents** view (a roster of named teammates, with group chats that run on
+> the gateway), the kanban orchestrator, `hermes peer` and A2A, and agent distributions for templating. The Control Room
+> remains a good *documentation and governance* layer on top. See `17-teams-and-orchestration.md`, and `../team/` for
+> this course's reference one-person team.
 
 ## Bundled skills in the source repo
 
@@ -90,6 +91,6 @@ location, rotation date** — never key values, OAuth refresh tokens, passwords,
 ## Mapping to this hub's business roles
 
 Each role in `business-roles/` can start life as a **skill** on one agent (Level 1–2). When a
-role needs its own credentials, schedule, and memory, promote it to a **profile/container**
+role needs its own credentials, schedule, and memory, promote it to an **agent (CLI: profile) or container**
 specialist (Level 2–3), and let an orchestrator route to it (Level 3). The role cards are
 written so this promotion is a copy-paste, not a rewrite.

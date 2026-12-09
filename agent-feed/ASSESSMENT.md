@@ -1,4 +1,27 @@
-# Hermes Mastery Assessment
+# Hermes Mastery Assessment (Hermes Agent 1.0)
+
+Part A is the fast-path check (Day 7). Part B is the full-course check (Day 14). The levels below them are the long game.
+
+## Part A — Fast path (Day 7)
+
+- [ ] `hermes --version` ≥ 1.0.0 on every machine; Hermes starts at login.
+- [ ] `chief` answers on my phone, and only to me.
+- [ ] `qa` runs on a different model family from the agents it checks.
+- [ ] One goal from me became cards for at least two agents, and at least one went review → changes → done.
+- [ ] A morning brief arrives on its own and cites real cards.
+- **Evidence:**
+
+## Part B — Full course (Day 14)
+
+- [ ] All eight agents are on the Agents page with job-title descriptions; the Team group chat routes through `chief`.
+- [ ] Each tool and key lives on one agent (`team/CONNECTIONS.md` is filled in).
+- [ ] One real lead went research → QA'd draft → my approval → send → drafted invoice.
+- [ ] The guardrail tests passed: an unattended push to `main` was refused, `/yolo` was refused in a group, `hermes pause` stopped routines.
+- [ ] I can state each agent's weekly spend.
+- [ ] A backup was restored and ran; the packaged team installs fresh.
+- **Evidence:**
+
+---
 
 This is an evidence-based assessment, not a personality quiz. Mark a level complete only when you can point to real output, a file, a gateway message, or a successful test.
 
@@ -50,7 +73,7 @@ This is an evidence-based assessment, not a personality quiz. Mark a level compl
 ## Level 6 — System architect (optional)
 
 - [ ] I can justify why one agent is no longer enough.
-- [ ] Profiles/containers have distinct roles, credentials, memory, and schedules.
+- [ ] Agents (CLI: profiles) have distinct roles, credentials, memory, and schedules.
 - [ ] A Control Room or kanban board documents routing and approval boundaries.
 - [ ] No orchestrator hoards all specialist credentials.
 - **Evidence:**
@@ -62,6 +85,9 @@ This is an evidence-based assessment, not a personality quiz. Mark a level compl
 - **Biggest unverified assumption:**
 - **Next single action:**
 
-## Weekend finish line
+## Finish lines
 
-A strong weekend outcome is **Level 3 plus the beginnings of Level 4**: healthy setup, a real gateway, approvals, custom skills, and at least one complete workflow. Levels 5–6 normally require more time and real operating experience.
+- **Fast path (Day 7):** Part A done, which is Level 3 plus the start of Level 6.
+- **Full course (Day 14):** Part B done, which reaches into Levels 4–6.
+
+The remaining levels come from operating the team on real work.

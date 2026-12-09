@@ -49,7 +49,7 @@ Orchestrated path: You → hermes-orchestrator → Task Bus → Specialist → O
 /srv/<agent-name>/data       live runtime: .env, memory, skills, sessions, crons, logs
 ```
 One container per long-running agent. Never run two gateway processes against the same data
-directory. In Hermes terms, a specialist is either a **profile** (single box, simplest) or a
+directory. In Hermes terms, a specialist is either an **agent (CLI: profile)** (single box, simplest) or a
 **container** (isolation/scale).
 
 ## The task bus (how the orchestrator delegates)
@@ -75,7 +75,7 @@ Hermes's built-in **kanban** (`../reference/09-...`) is the native equivalent.
 hermes-cmo, hermes-ops, hermes-finance`. Avoid `main, agent1, bot, assistant, test`.
 
 These hyphenated names are Control Room slugs. If the specialist is implemented as a Hermes
-profile rather than a container, use the CLI's lowercase-alphanumeric profile namespace, for
+agent (profile) rather than a container, use the CLI's profile-name rules (lowercase letters, digits, hyphens, underscores), for
 example `cmo` or `hermescmo` for the `hermes-cmo` slug.
 
 ## Bundled skills in the source repo
@@ -94,7 +94,7 @@ never key values, OAuth refresh tokens, passwords, or private keys.
 ## How this hub uses it
 
 Your business roles (`../business-roles/`) start as **skills on one agent** (Level 1–2). When
-a role needs its own credentials, schedule, and memory, promote it to a **profile/container
+a role needs its own credentials, schedule, and memory, promote it to an **agent (profile) or container
 specialist** (Level 2–3), and let `hermes-orchestrator` route to it (Level 3). Example 07
 (`../examples/07-control-room-task-routing.md`) walks the orchestrator → task bus → specialist
 loop. **Do not start here** — most solo operators live happily at Level 1–2 with a

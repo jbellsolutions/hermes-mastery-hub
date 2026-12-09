@@ -58,4 +58,4 @@ Revenue, gross margin, unpaid-invoice aging, expense ratio, anomalies caught.
 `name: finance-ops`, `description: "Use when reconciling payments, summarizing revenue/expenses,
 tracking invoices, or flagging financial anomalies for a small business. Not tax/accounting
 advice; money actions gated."` Save to `~/.hermes/skills/business/finance-ops/SKILL.md`,
-`/reload-skills`.
+`/reload skills`.

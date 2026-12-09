@@ -1,5 +1,47 @@
 # Changelog
 
+## v3.0.0 — 2026-12-09 (targets Hermes Agent v1.0.0 "Olympus")
+
+Refresh from Hermes v0.21.7 (2026-10-12) to v1.0.0 (2026-12-08), the first release out of beta: v0.22.0–v0.22.7,
+v0.23.0–v0.23.6 and v1.0.0. The course and the team were rebuilt; every other folder was swept for 1.0 accuracy.
+
+**New course: 14 days, with a 7-day fast path** (`course/README.md`, `day-01` … `day-14`)
+- Replaces the 12 modules, the weekend roadmap and the 30-lesson daily track (all still in git history at v2.0.0).
+- Every day is Learn → Do → Check → Artifact and builds one piece of the team.
+
+**New: the one-person business team** (`team/`)
+- Eight agents (`chief`, `research`, `growth`, `sales`, `inbox`, `ops`, `builder`, `qa`) with roster, approval matrix,
+  model tiers, workflows as Kanban card chains, and a connections map.
+- One installable distribution per agent (`hermes_requires: ">=1.0.0"`), shipped routines that arrive paused,
+  shared starter skills (`business-brief`, `team-operating-rules`) and `team/install.sh` (`--only`, `--prefix`,
+  `--dry-run`).
+- Maps the earlier 13 role cards and earlier team builds (orchestrator / Head of Ops / Scout / Builder / Reviewer)
+  onto the eight agents.
+
+**New reference:** `reference/20-whats-new-in-1.0.md`: a cited v0.21.7 → v1.0.0 change list, 29 course corrections,
+the default-value diff, and the places where release notes and code disagree.
+
+**Corrections across the hub (highlights)**
+- Profiles are now called **agents** in the docs and apps. The CLI is unchanged (`hermes profile`, `hermes -p`).
+  Reference 15 is now "Agents Deep Dive (CLI: profiles)".
+- Setup asks one question (free `nous/welcome` start); new installs start at login; updates restart when idle;
+  `hermes update --force`.
+- `/reload-skills` and `/reload-mcp` → `/reload skills` and `/reload mcp`; `/heartbeat` → `/loop … --later --forever`;
+  `/mcp` is an interactive picker; `hermes mcp serve` → `hermes mcp-serve`.
+- Subagents have no step cap (`delegation.max_iterations` unset); crashed subagents can be continued, and
+  `delegation.auto_resume` is opt-in.
+- Routines deliver to the Inbox; group chats run on the gateway across machines; `hermes pause` / `resume`.
+- Unattended turns refuse merges, releases, GitHub API writes and pushes to `main`. `/yolo` on messaging needs an
+  admin and a private chat. Execution on This Computer is off by default.
+- Generic webhooks need `X-Webhook-Signature-V2` + `X-Webhook-Timestamp` (V1 gets 404 in code).
+- `prompt_caching.cache_ttl: auto`; `sessions.auto_prune` is now **off** by default; memory providers and six
+  messaging platforms are plugins; Chromium downloads on first browser use; only `browser_exec` remains.
+
+**Verified:** `team/install.sh` was run inside the official `nousresearch/hermes-agent:latest` image (Hermes Agent
+v1.0.0): all eight agents installed with descriptions, Kanban enabled on `chief`, shared skills visible to every
+agent, routines paused, re-runs idempotent, `--prefix` creates a separate team. Live model behavior was not tested
+(no model keys in the sandbox).
+
 ## v2.0.0 — 2026-10-12 (targets Hermes Agent v0.21.7)
 
 Refresh from Hermes v0.18.0 (July 1) to v0.21.7 (October 11): 19 upstream releases.

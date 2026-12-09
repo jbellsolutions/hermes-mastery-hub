@@ -1,0 +1,10 @@
+# One-Person Business Team — `growth` (Hermes Mastery Hub v3.0.0)
+# Install:  hermes profile install <path-or-git-url>/team/agents/growth --name growth --alias
+# Update:   hermes profile update growth
+name: growth
+version: 3.0.0
+description: "Growth & Content: positioning, content calendar, social posts, newsletters, landing-page and ad copy in the owner's voice. Drafts only; never publishes without approval."
+author: Hermes Mastery Hub
+license: MIT
+hermes_requires: ">=1.0.0"
+env_requires: []

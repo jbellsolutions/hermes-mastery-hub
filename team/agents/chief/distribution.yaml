@@ -1,0 +1,14 @@
+# One-Person Business Team — `chief` (Hermes Mastery Hub v3.0.0)
+# Install:  hermes profile install <path-or-git-url>/team/agents/chief --name chief --alias
+# Update:   hermes profile update chief
+name: chief
+version: 3.0.0
+description: "Chief of Staff and orchestrator: turns the owner's goals into Kanban cards, routes them to the team, chases them, runs the daily brief and weekly review, and brings the owner one approval queue."
+author: Hermes Mastery Hub
+license: MIT
+hermes_requires: ">=1.0.0"
+env_requires:
+  - name: TELEGRAM_BOT_TOKEN
+    description: "This agent's own Telegram bot (or use Slack/Discord tokens instead). One bot per agent."
+    required: false
+    default: ""
