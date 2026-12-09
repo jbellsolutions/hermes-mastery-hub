@@ -28,7 +28,7 @@ research   growth    sales     inbox      ops     builder                    │
 | [`WORKFLOWS.md`](WORKFLOWS.md) | The standing workflows as card chains: revenue, content, inbox, month-end, build |
 | [`CONNECTIONS.md`](CONNECTIONS.md) | Which agent holds which tool and key, and why (fill this in on Day 9) |
 | [`agents/<name>/`](agents/) | One installable distribution per agent: `distribution.yaml`, `SOUL.md`, `config.yaml`, `cron/jobs.json`, `skills/` |
-| [`team-skills/`](team-skills/) | Starter skills every agent shares: `business-brief`, `team-operating-rules` |
+| [`team-skills/`](team-skills/) | Starter skills every agent shares: `business-brief`, `team-operating-rules` (shipped as `SKILL.md.template`; the installer writes them as `SKILL.md`) |
 | [`install.sh`](install.sh) | Installs the team into your Hermes home |
 
 ## Install
@@ -47,8 +47,11 @@ What it does, per agent:
    It skips any agent that already exists.
 2. Runs `hermes profile describe <name> --text "<job>"`. The Chief routes cards by these descriptions.
 3. Turns on the Kanban toolset for `chief` (`hermes -p chief tools enable kanban`).
-4. Copies `team-skills/` to `~/team-skills` if that folder doesn't exist yet. Every agent's `config.yaml` points
-   `skills.external_dirs` there.
+4. Writes the starter skills to `~/team-skills` (or `~/team-skills-<prefix>`) if that folder doesn't exist yet, and
+   points every agent's `skills.external_dirs` there with an absolute path.
+5. With `--prefix`, rewrites teammate names in each SOUL, routine and starter skill (`qa` → `acme-qa`), so two teams
+   never cross-wire. `hermes profile update` restores the shipped text, so re-run the installer with the same
+   `--prefix` after an update.
 
 Shipped routines (the Chief's morning brief and weekly review, the Ops scorecard, the Builder's weekly Hermes update
 check) **arrive paused**. Turn them on in Desktop → Routines once their inputs exist.

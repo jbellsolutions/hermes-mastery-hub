@@ -3,7 +3,9 @@
 #
 #   ./install.sh                 install chief research growth sales inbox ops builder qa
 #   ./install.sh --only chief,qa install just these
-#   ./install.sh --prefix acme-  install a second, separate team: acme-chief, acme-qa, ...
+#   ./install.sh --prefix acme-  install a second, separate team: acme-chief, acme-qa, ... with its own
+#                                ~/team-skills-acme and teammate names rewritten (`hermes profile update`
+#                                restores the shipped text, so re-run with --prefix after an update)
 #   ./install.sh --dry-run       print what would run, change nothing
 #
 # Needs Hermes Agent >= 1.0.0. Existing agents with the same name are skipped, never overwritten.
@@ -14,19 +16,36 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 AGENTS=(chief research growth sales inbox ops builder qa)
 PREFIX=""
 DRY=0
-SKILLS_DIR="${TEAM_SKILLS_DIR:-$HOME/team-skills}"   # shared by every agent; override with TEAM_SKILLS_DIR=/path
+SKILLS_DIR="${TEAM_SKILLS_DIR:-}"   # shared by every agent; override with TEAM_SKILLS_DIR=/path
+HHOME="${HERMES_HOME:-$HOME/.hermes}"
+ALL_AGENTS="chief research growth sales inbox ops builder qa"
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --prefix) PREFIX="$2"; shift 2 ;;
     --only) IFS=',' read -r -a AGENTS <<< "$2"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
-    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
 
+[ -n "$SKILLS_DIR" ] || SKILLS_DIR="$HOME/team-skills${PREFIX:+-${PREFIX%-}}"
+
 run() { echo "+ $*"; if [ "$DRY" -eq 0 ]; then "$@"; fi; }
+
+# With --prefix, point teammate names (`qa`, bot-chat:chief, ...) at this team's agents, not the unprefixed team.
+retarget() {
+  [ -n "$PREFIX" ] || return 0
+  local f
+  for f in "$@"; do
+    [ -f "$f" ] || continue
+    for t in $ALL_AGENTS; do
+      run sed -i.bak -e "s/\`$t\`/\`${PREFIX}$t\`/g" -e "s/bot-chat:$t\"/bot-chat:${PREFIX}$t\"/g" "$f"
+      run rm -f "$f.bak"
+    done
+  done
+}
 
 command -v hermes >/dev/null || { echo "hermes not found on PATH. Install Hermes Agent 1.0 first (course day 1)." >&2; exit 1; }
 VER="$(hermes --version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)"
@@ -49,6 +68,7 @@ for a in "${AGENTS[@]}"; do
   run hermes profile describe "$name" --text "$desc"
   # Absolute path: inside containers "~" resolves to the agent's own home, not yours.
   run hermes -p "$name" config set skills.external_dirs "[\"$SKILLS_DIR\"]"
+  retarget "$HHOME/profiles/$name/SOUL.md" "$HHOME/profiles/$name/cron/jobs.json"
 done
 
 # The Chief runs the board.
@@ -57,9 +77,14 @@ if printf '%s\n' "${AGENTS[@]}" | grep -qx chief; then
 fi
 
 # Shared team skills: copied once, never overwritten.
+# Shipped as SKILL.md.template so a clone of the hub inside ~/.hermes/skills doesn't load the blank templates.
 if [ ! -d "$SKILLS_DIR" ]; then
-  run mkdir -p "$SKILLS_DIR"
-  run cp -R "$HERE/team-skills/." "$SKILLS_DIR/"
+  for t in "$HERE"/team-skills/*/SKILL.md.template; do
+    d="$SKILLS_DIR/$(basename "$(dirname "$t")")"
+    run mkdir -p "$d"
+    run cp "$t" "$d/SKILL.md"
+    retarget "$d/SKILL.md"
+  done
 else
   echo "= $SKILLS_DIR exists, left as is"
 fi

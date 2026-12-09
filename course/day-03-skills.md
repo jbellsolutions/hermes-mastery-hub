@@ -16,7 +16,7 @@
    Use the absolute path: in a container, `~` resolves to the agent's own home, not yours. `team/install.sh` sets this line on every agent it installs, so a skill written once serves the whole team.
 2. Write skill #1 from a procedure you already follow (a proposal format, an onboarding checklist). In `chief chat`:
    `/learn the proposal process in ~/Documents/proposal-notes.md`. Move the result into `~/team-skills/<name>/SKILL.md`, then run `/reload skills`.
-3. Fill in skill #2, your **business brief**: `~/team-skills/business-brief/SKILL.md`: offer, prices you are willing to publish, ideal customer, voice, banned claims. (Copy it from `team/team-skills/` if you have not run the installer.) Every agent reads this one, so they all sell the same thing.
+3. Fill in skill #2, your **business brief**: `~/team-skills/business-brief/SKILL.md`: offer, prices you are willing to publish, ideal customer, voice, banned claims. (If you haven't run the installer, copy `team/team-skills/business-brief/SKILL.md.template` there as `SKILL.md`.) Every agent reads this one, so they all sell the same thing.
 4. Run `hermes curator status`, then pin your two skills with `/curator pin <name>`.
 
 ## Check

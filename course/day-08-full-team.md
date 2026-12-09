@@ -12,7 +12,7 @@
    ```bash
    ~/.hermes/skills/hermes-mastery-hub/team/install.sh
    ```
-   Add `--prefix acme-` to install a second, separate team for a client or a second business.
+   Add `--prefix acme-` to install a second, separate team for a client or a second business. It gets its own agent names, its own `~/team-skills-acme`, and routines and SOULs that point at its own teammates.
 2. For each new agent, set its model (Day 12 has the full plan; for now, mid-tier for workers) and check the description it routes by: `hermes profile describe <name>`.
 3. In Desktop, make an Agents **section** called **Team** and drag all eight in. Give each agent an avatar, so you can tell them apart at a glance.
 4. Create a group chat called **Team** with all eight. In Room settings, set the **lead** to `chief`, so unaddressed messages go to the Chief and it hands them on.
