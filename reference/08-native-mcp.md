@@ -10,7 +10,7 @@ Hermes doesn't ship natively (a vendor's API, a database, a specialized web agen
 ## Prerequisites
 
 ```bash
-pip install mcp        # optional dependency; without it MCP is silently disabled
+# MCP support ships with the standard install in 1.0; no extra step needed.
 # Node.js for npx servers, uv for uvx servers
 ```
 
