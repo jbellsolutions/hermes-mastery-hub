@@ -10,7 +10,7 @@ The single most important pattern in the whole hub, straight from the Mom-n-Pop 
 build: **the agent drafts and proposes; the human approves; then the agent executes.** Nothing
 with a real-world side effect (send email, charge a card, publish, deploy, delete) happens
 without an explicit yes. Their words: *"This isn't a limitation. It's the product."* Keep
-`approvals.mode: manual` (or `smart`) on for any agent touching money or outbound comms.
+`approvals.mode: manual` (or `smart`) on for any agent touching money or outbound comms. Hermes 1.0 backs this up: turns nobody is watching (cron, webhooks, Kanban wakes) cannot merge PRs, cut releases, write through `gh api` or push to `main` unless you explicitly allow it.
 
 ## 2. Encode expertise as skills, not chat
 
@@ -50,7 +50,7 @@ values. MCP stdio servers only receive the env vars you explicitly pass.
 ## 8. Keep skills sharp
 
 If a skill is wrong, stale, or missing a pitfall you just hit, edit its `SKILL.md`, run
-`/reload-skills`, and retest its trigger. Let the Curator archive idle agent-created skills.
+`/reload skills`, and retest its trigger. Let the Curator archive idle agent-created skills.
 Pin the skills you never want auto-touched.
 
 ## 9. Verify before you claim "done"

@@ -1,6 +1,6 @@
 # 07 — Webhooks (event-driven agent runs)
 
-*Source: installed `hermes-agent` skill reference `webhooks.md`. Verify with `hermes webhook --help`.*
+*Targets Hermes v1.0.0. Source: `website/docs/user-guide/messaging/webhooks.md` and `gateway/platforms/webhook.py` at tag v1.0.0. Verify with `hermes webhook --help`.*
 
 Webhooks let external services (GitHub, Stripe, CI, monitoring, IoT, form backends) trigger a
 Hermes agent run by POSTing an event to a URL. This is how a business agent reacts to the
@@ -57,6 +57,17 @@ lead notifications, monitoring alerts, and inter-agent pings.
 ## Security & ops
 
 - Each subscription gets an HMAC-SHA256 secret; signatures validated on every POST.
+- **Generic senders must sign with V2 (1.0):** send `X-Webhook-Signature-V2` plus `X-Webhook-Timestamp`; the signature
+  is the HMAC-SHA256 hex digest of `<timestamp>.<body>`, and the timestamp (Unix seconds) must be within 300 seconds of
+  the server clock. The old body-only `X-Webhook-Signature` header is **rejected, and the gateway answers 404** (the same
+  as an unknown route, even from loopback), so a sender that suddenly gets 404s is almost certainly still on V1. Rotate a
+  route's secret when you move it off V1. GitHub (`X-Hub-Signature-256`), GitLab (`X-Gitlab-Token`), Linear
+  (`Linear-Signature`) and Standard Webhooks headers still work.
+- **Pin the scheme per route** with `signature: generic|github|gitlab|linear` (`hermes webhook subscribe --signature ...`;
+  new subscriptions default to `generic`). A pinned route accepts only the scheme its sender uses.
+- With one multiplexed gateway, bind a route to an agent with `--route-profile`; it is then reachable at
+  `/p/<profile>/webhooks/<name>`. Webhooks can also trigger a cron job (`cron_job`).
 - Subscriptions persist to `~/.hermes/webhook_subscriptions.json` (hot-reloaded).
 - For local dev, expose the port with a tunnel (ngrok/cloudflared).
-- Test without the real service: `hermes webhook test <name> --payload '{"k":"v"}'`.
+- Test without the real service: `hermes webhook test <name> --payload '{"k":"v"}'` (it signs the way the route's pin expects).
+- A webhook turn is unattended: by default it cannot run `gh pr merge`, `gh release`, `gh api` writes, or push to `main`/`master`.

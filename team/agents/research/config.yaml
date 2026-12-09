@@ -1,0 +1,21 @@
+# `research` — shareable settings only. Secrets go in .env, never here.
+# The model is chosen after install (`research model`); see team/ROSTER.md for the model-tier plan.
+agent:
+  max_turns: 150   # 1.0 default is unlimited; cap unattended work
+approvals:
+  mode: smart
+  deny:
+    - "git push --force*"
+    - "rm -rf /*"
+    - "dd if=* of=/dev/*"
+    - "*| sh"
+    - "*| bash"
+    - "*sendmail*"
+    - "*smtp*"
+memory:
+  write_approval: false   # set true if you want to approve what this agent remembers
+delegation:
+  max_iterations: 200          # 1.0 default is unlimited
+  auto_resume: false
+skills:
+  external_dirs: [~/team-skills]   # one shared folder: write a skill once, the whole team reads it

@@ -1,63 +1,47 @@
 # START HERE — Orientation
 
-You are looking at the **Hermes Mastery Hub**: a verified reference library, a 9-module
-weekend course, real case studies, a 13-role business library, templates, and worked
-examples. It exists to be **fed to your Hermes agent** so the agent can coach you from
-beginner to a top-tier operator.
+You are looking at the **Hermes Mastery Hub v3**: a 14-day course for Hermes Agent **1.0**, a ready-to-install
+**one-person business team** (eight agents), a cited reference library, a 13-role business library, case studies,
+templates and worked examples. It is built to be **fed to your own Hermes agent**, so the agent can coach you while
+you build.
 
 ## The one-command way to use this
 
 ```bash
-# clone the public hub into your skills directory
 mkdir -p ~/.hermes/skills
-git clone https://github.com/jbellsolutions/hermes-mastery-hub.git \
-  ~/.hermes/skills/hermes-mastery-hub
+git clone https://github.com/jbellsolutions/hermes-mastery-hub.git ~/.hermes/skills/hermes-mastery-hub
 hermes --skills hermes-mastery-hub
 ```
-Then say: **"Be my Hermes coach. Start the weekend bootcamp."**
+Then say: **"Be my Hermes coach. Start day 1."** (On the 7-day fast path: **"Start the fast path."**)
 
-If the repository is already on your machine, copy it into
-`~/.hermes/skills/hermes-mastery-hub`.
+## What the coach does
 
-Or, in any Hermes session: **"Load the hermes-mastery-hub skill and walk me through it step by step."**
+It reads `HERMES_COACH_PROMPT.md` (its contract), `MASTER_CONTEXT.md` (the map) and `../course/README.md` (the path).
+Then, if the model follows it:
+1. Verifies your setup (`hermes --version` ≥ 1.0.0, `hermes doctor`, a model that answers).
+2. Teaches **one day at a time**: Learn → Do → Check → Artifact. It won't advance until the Check passes.
+3. Builds the team with you, one agent at a time, from `../team/`.
+4. Stops before every real-world action (send, spend, publish, deploy, delete) and asks for your yes.
+5. Keeps `DAILY_LEARNING_LOG.md`, so progress compounds.
 
-## What the agent does when you say that
-
-The skill instructs the agent to read `HERMES_COACH_PROMPT.md` (its operating contract),
-`MASTER_CONTEXT.md` (the map), and `../course/weekend-roadmap.md` (the path). If followed, it:
-
-1. Verifies your setup is working (`hermes doctor`, model, gateway).
-2. Teaches **one module at a time**, with a hands-on exercise each time.
-3. Helps you **build one business role at a time** as a real skill.
-4. Gates every real-world action (send/spend/publish) behind your approval.
-5. Keeps a **learning log** (`DAILY_LEARNING_LOG.md`) so progress compounds.
-6. Ends each session with a clear **next action**.
-
-This is guidance supplied as model context, not deterministic control logic. Fidelity depends
-on the active model, Hermes version, and available tools; see `../KNOWN_LIMITATIONS.md`.
+This is guidance supplied as model context, not deterministic control logic. See `../KNOWN_LIMITATIONS.md`.
 
 ## Honest expectation setting
 
-"Top 1% by the weekend" is the goal you set. Here's the truthful version the coach will hold
-you to: **by the end of a focused weekend you will have the operating system of a top-tier
-Hermes user** — a working setup, a gateway you talk to from your phone, 3+ approval-gated
-business workflows, your first custom skills, and a roadmap for the compounding that turns
-into genuine mastery over the following weeks. Reading makes you informed; *running real
-workflows* is what makes the agent (and you) elite. The hub is the fast-path scaffold; the
-compounding is yours to earn.
+- **In 7 days** you can have the operating core of a top-tier Hermes user: an always-on Chief of Staff on your phone,
+  a QA agent, one specialist working Kanban cards, shared skills and a daily brief.
+- **In 14 days**, the full eight-agent team runs a revenue workflow and a content engine, hardened and backed up.
+
+Mastery is what happens after that, as your agents' skills and memory build up around *your* business. The hub is the
+fast path; the compounding is yours.
 
 ## Map of the hub
 
-- `../reference/` — 14 grounded docs (start at `00-ground-truth.md`)
-- `../case-studies/` — Mom-n-Pop small business, Control Room multi-agent, Master Class pointer
-- `../business-roles/` — 13 role cards + README
-- `../personal-use-cases/` — 7 personal life-OS use cases + README
-- `../course/` — 9 modules + `weekend-roadmap.md`
-- `../templates/` — copy-paste artifacts (SKILL.md, role-card, task-brief, …)
-- `../examples/` — 8 hub-designed approval-gated workflows
-- `MASTER_CONTEXT.md` — the compressed map the coach loads
-- `HERMES_COACH_PROMPT.md` — the coach's operating contract
-- `DAILY_LEARNING_LOG.md` — your running progress log
-- `ASSESSMENT.md` — the skills self-check / levels
-- `../SOURCE_LOCK.md` — exact research snapshot and pinned source revisions
-- `../KNOWN_LIMITATIONS.md` — validation boundaries and adoption caveats
+- `../course/`: the 14 days (`README.md` first)
+- `../team/`: the one-person business team: roster, workflows, connections, per-agent distributions, installer
+- `../reference/`: grounded docs; `20-whats-new-in-1.0.md` covers everything 1.0 changed
+- `../business-roles/`: 13 deep role cards (the team folds them into 8 agents)
+- `../personal-use-cases/`, `../case-studies/`, `../examples/`, `../templates/`
+- `../maintenance/WEEKLY_UPDATE_CHECK.md`: keep the hub true as Hermes ships
+- `ASSESSMENT.md`: evidence-based levels; `DAILY_LEARNING_LOG.md`: your log
+- `../SOURCE_LOCK.md`, `../KNOWN_LIMITATIONS.md`: what was verified, and how

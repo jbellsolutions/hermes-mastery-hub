@@ -3,7 +3,10 @@ model:
   default: <model-id>
   provider: <provider>
 agent:
-  max_turns: 150              # current default is unlimited; cap unattended agents
+  max_turns: 150              # the default is unlimited; cap unattended agents
+delegation:
+  max_iterations: 90          # 1.0 default is unlimited (it was 250); set a cap if you want one
+  auto_resume: false          # true = resume subagents stopped by a restart or crash automatically
 approvals:
   mode: smart
   deny:
@@ -11,7 +14,7 @@ approvals:
     - "*curl*|*sh*"
     - "dd if=* of=/dev/*"
 terminal:
-  cwd: ~/work                 # "." means the launch dir, not the profile dir
+  cwd: ~/work                 # "." means the launch dir, not the agent dir
   home_mode: profile          # keep git/gh/ssh identities separate per agent
 skills:
   external_dirs: []           # e.g. [/shared/team-skills]

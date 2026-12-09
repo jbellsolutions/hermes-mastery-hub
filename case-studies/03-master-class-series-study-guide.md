@@ -34,8 +34,9 @@ Here's an honest, verified curriculum covering that arc using this hub's own doc
 - **Cron** — text-in, scheduled runs. `../reference/09-cron-and-durable-systems.md`.
 
 ### Browser & computer use (the Part 9 topic — grounded in installed skills)
-- **Browser automation** — the `browser` toolset (Browserbase / Camofox / local Chromium)
-  drives a real headless browser; more reliable than driving the user's GUI browser for web
+- **Browser automation** — the `browser` toolset (a cloud browser provider or the local Chromium)
+  drives a real headless browser through one tool, `browser_exec` (the old per-action `browser_*` tools were removed in
+  Hermes v0.23.0; Camofox is now a plugin; Desktop bundles no longer ship Chromium, so the first browser task downloads it); more reliable than driving the user's GUI browser for web
   tasks. Third-party option: **rtrvr / Retriever** via MCP (DOM-native web agent) — see
   `../reference/08-native-mcp.md`. *(rtrvr requires an API key; not Hermes-native.)*
 - **Computer use** — the `computer_use` tool drives the user's *native desktop* in the
@@ -46,7 +47,7 @@ Here's an honest, verified curriculum covering that arc using this hub's own doc
   *(This is a verified installed skill on the build machine.)*
 
 ### When to use which (verified guidance)
-- Web task you can do headless → **`browser_*` tools** (more reliable).
+- Web task you can do headless → **`browser_exec`** (more reliable).
 - Task needs the user's real native apps (Finder, Mail, Figma, games) → **`computer_use`**.
 - File edits → `read_file`/`write_file`/`patch`, not typing into an editor window.
 - Shell → `terminal`, not typing into a terminal window.

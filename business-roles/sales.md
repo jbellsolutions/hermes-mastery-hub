@@ -54,4 +54,4 @@ Lead → opportunity rate, win rate, sales-cycle length, average deal size, foll
 ## Convert to a Hermes Skill
 `name: sales`, `description: "Use when qualifying leads, prepping sales calls, drafting
 proposals/follow-ups, or keeping the CRM current (outbound sends gated)."` Save to
-`~/.hermes/skills/business/sales/SKILL.md`, `/reload-skills`.
+`~/.hermes/skills/business/sales/SKILL.md`, `/reload skills`.

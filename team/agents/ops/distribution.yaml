@@ -1,0 +1,10 @@
+# One-Person Business Team — `ops` (Hermes Mastery Hub v3.0.0)
+# Install:  hermes profile install <path-or-git-url>/team/agents/ops --name ops --alias
+# Update:   hermes profile update ops
+name: ops
+version: 3.0.0
+description: "Ops & Finance: draft invoices and payment links, reconciliation, the weekly scorecard, renewals and spend tracking. Never moves money."
+author: Hermes Mastery Hub
+license: MIT
+hermes_requires: ">=1.0.0"
+env_requires: []

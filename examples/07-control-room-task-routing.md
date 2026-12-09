@@ -10,7 +10,7 @@ collect the result, and synthesize a final answer.
 
 ## Prereqs
 - At least two specialist agents exist. Containers may use slugs such as `hermes-dev` and
-  `hermes-cmo`; Hermes profiles use alphanumeric names such as `dev` and `cmo`.
+  `hermes-cmo`; Hermes agents (CLI: profiles) use short names such as `dev` and `cmo`. See `../team/` for a worked eight-agent roster.
 - A task bus (Control Room `inbox/working/outbox/archive`) OR native Hermes `kanban`.
 - A Control Room registry listing each agent's allowed/forbidden work.
 
@@ -46,5 +46,5 @@ orchestrator synthesizes → you
 
 ## Common pitfalls
 - Orchestrator hoarding all credentials → anti-pattern; specialists own their tools.
-- Two gateways on one data dir → never. One container/profile per long-running agent.
+- Two gateways on one data dir → never. One container or agent (profile) per long-running agent; Hermes 1.0 runs one multiplexed gateway for all agents on a machine.
 - Starting here → don't. Prove single-agent + skills first (Level 1–2).

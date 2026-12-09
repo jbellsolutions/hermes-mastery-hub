@@ -25,7 +25,7 @@ cron tick (daily 8am) → query crm-lite → summarize by stage → deliver to T
    hermes cron create "0 8 * * *"
    ```
    In the flow, set the prompt to the same summary request and set delivery to `telegram`
-   (your chat id). Or use the `cronjob` tool from within a session.
+   (your chat id). Or ask the agent to create it with the `cronjob_manage` tool from within a session. Note: a job created from a Desktop or Webapp chat now delivers to the **Inbox** by default, so set `telegram` explicitly if you want it on your phone. In Desktop this job also appears under **Routines**.
 3. Trigger a test run now: `hermes cron run <id>` and confirm it arrives in Telegram.
 4. Leave it running. Adjust the schedule/prompt with `hermes cron edit <id>`.
 

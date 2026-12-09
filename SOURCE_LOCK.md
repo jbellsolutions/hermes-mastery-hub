@@ -70,3 +70,18 @@ When refreshing the hub:
   gateway behavior, Hermes Cloud pricing. Where `main` and the latest release could differ, `main` was read; check
   `hermes <command> --help` on your install.
 - **Tag scheme note:** releases after `v2026.9.24` use `vX.Y.Z`; daily canaries use `vX.Y.Z+canary.<timestamp>`.
+
+---
+
+# Source Lock — v3.0.0 refresh snapshot
+
+- **Research/build timestamp (UTC):** `2026-12-09`
+- **Target release:** `v1.0.0` "Olympus" (2026-12-08); source read at tag `v1.0.0` @ `2e0157dd930767521e3f9ed1a7f61a7b59a0576d`
+- **Diff baseline:** tag `v0.21.7`; release notes read for every tag `v0.22.0` … `v0.23.6` and `v1.0.0`
+- **Method:** shallow clone at `v1.0.0`; `website/docs` and `hermes_cli/config_defaults.py` compared to `v0.21.7`;
+  commands checked in `hermes_cli/commands.py`, `hermes_cli/main.py`, `hermes_cli/subcommands/*.py`.
+- **Executed:** `nousresearch/hermes-agent:latest` (reports `Hermes Agent v1.0.0 (2026.9.24) · upstream 2e0157dd`):
+  ran `team/install.sh` and checked `hermes profile list`, `profile describe`, `cron list`, `tools list` and
+  `skills list` per agent.
+- **Not verified:** Desktop/Webapp UI labels (taken from the release notes and docs), live model behavior, live
+  messaging delivery, Hermes Cloud pricing (not documented).

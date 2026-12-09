@@ -1,4 +1,6 @@
-# Profile distribution template
+# Agent distribution template
+
+Hermes 1.0 docs call profiles **agents**; the CLI keeps the old word (`hermes profile install`, `hermes profile update`). Requires Hermes v1.0.0 or later (`hermes_requires` in `distribution.yaml`).
 
 Copy this folder to start a templated "employee" agent you can install many times (one per client or pod).
 

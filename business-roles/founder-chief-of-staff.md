@@ -64,5 +64,5 @@ Goal progress, decision latency, plan-adherence, founder hours redirected to hig
 `name: founder-chief-of-staff`, `description: "Use when running a weekly business review,
 prioritizing across roles, or turning a founder goal into a coordinated plan (recommends;
 owner decides; spawned actions gated by their role)."` Save to
-`~/.hermes/skills/business/founder-chief-of-staff/SKILL.md`, `/reload-skills`. Pairs with the
+`~/.hermes/skills/business/founder-chief-of-staff/SKILL.md`, `/reload skills`. Pairs with the
 Hermes `/goal` command for standing goals.

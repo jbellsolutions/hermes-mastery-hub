@@ -31,9 +31,14 @@ A skill supplies context and operating instructions. It is not deterministic con
 
 ## Version drift
 
-**v2.0.0 targets Hermes v0.21.7 (2026-10-12).** It was researched from the upstream source and docs rather than a
-local install, so run `hermes <command> --help` before relying on a flag. `maintenance/WEEKLY_UPDATE_CHECK.md` is the
-procedure for keeping this current.
+**v3.0.0 targets Hermes Agent v1.0.0 (2026-12-08).** Facts come from the v1.0.0 source and docs. The team
+installer was executed against the official v1.0.0 Docker image. Desktop/Webapp UI labels come from the release notes
+and docs, not from the running app. Run `hermes <command> --help` before relying on a flag.
+`maintenance/WEEKLY_UPDATE_CHECK.md` is the procedure for keeping this current.
+
+**The team pack** sets conservative defaults: turn caps, delegation caps, approval deny rules, memory write approval on
+`chief`/`inbox`/`sales`, and routines shipped paused. It does not choose models, wire accounts or create bots; those
+need your keys and decisions.
 
 
 Hermes changes quickly. Commands and configuration may differ in later releases. Run `hermes <command> --help` and consult the live official docs when a command differs. Live documentation is intentionally unpinned.
@@ -58,7 +63,7 @@ Hermes changes quickly. Commands and configuration may differ in later releases.
 
 1. Inspect the hub and its source lock.
 2. Load it in a non-production session.
-3. Run Modules 01–03 with harmless data.
+3. Run course days 1–3 with harmless data.
 4. Test approval behavior in a sandbox.
 5. Wire one integration at a time.
 6. Keep every write action gated until it has earned trust.

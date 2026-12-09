@@ -99,7 +99,7 @@ No license usually means no automatic right to redistribute or adapt it.
 ### 6. Test in isolation
 
 - Inspect first: `hermes skills inspect <identifier>`.
-- Use a separate Hermes profile or temporary `HERMES_HOME` when practical.
+- Use a separate Hermes agent (CLI: profile) or temporary `HERMES_HOME` when practical.
 - Use dummy data and sandbox/test API keys.
 - Keep approvals manual.
 - Disable network, terminal, browser, or write tools the skill does not need.
@@ -113,7 +113,7 @@ Once a skill is trusted and important:
 - Pin agent-created skills you do not want archived: `hermes curator pin <name>` (verify with local help).
 - Re-review updates before applying them.
 - Patch discovered pitfalls into your local copy and retest.
-- Keep a backup/export of business-critical profiles and skills.
+- Keep a backup/export of business-critical agents and skills (`hermes backup`, Settings -> Backup & Transfer).
 
 ## Red flags: do not install casually
 
@@ -131,7 +131,7 @@ Once a skill is trusted and important:
 1. Discover.
 2. Inspect source and license.
 3. Review all scripts and requested credentials.
-4. Test in a disposable profile with dummy data.
+4. Test in a disposable agent with dummy data.
 5. Verify read-only behavior.
 6. Test external writes in sandbox with manual approvals.
 7. Pin the reviewed revision and document the result.

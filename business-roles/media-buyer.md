@@ -60,4 +60,4 @@ ROAS, CPA, CTR, CPM, spend vs. cap adherence, % of recommendations that improved
 `name: media-buyer`, `description: "Use when planning paid ad campaigns, analyzing ad
 performance reports, or drafting proposed ad changes. Launching/editing live ads requires an
 external Ads API or browser automation plus approval and a daily spend cap."` Save to
-`~/.hermes/skills/business/media-buyer/SKILL.md`, `/reload-skills`.
+`~/.hermes/skills/business/media-buyer/SKILL.md`, `/reload skills`.

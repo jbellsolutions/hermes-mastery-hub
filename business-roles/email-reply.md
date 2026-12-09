@@ -60,5 +60,5 @@ Time-to-first-reply, % inbox handled, escalation accuracy, zero wrong-sends.
 ## Convert to a Hermes Skill
 `name: email-reply`, `description: "Use when triaging an inbox and drafting short, thread-aware
 email replies for approval (never auto-send; escalate sensitive topics)."` Save to
-`~/.hermes/skills/business/email-reply/SKILL.md`, `/reload-skills`. (See installed `himalaya`
+`~/.hermes/skills/business/email-reply/SKILL.md`, `/reload skills`. (See installed `himalaya`
 skill.)

@@ -64,6 +64,16 @@ approach as a new skill, and it maintains **persistent memory** and **session se
 across conversations. This is why the whole hub is designed to be *fed to your agent* —
 you are not just reading docs, you are loading operating doctrine your agent will reuse.
 
+## Version target
+
+This hub targets **Hermes Agent v1.0.0 "Olympus" (2026-12-08)**. Claims about 1.0 behavior were checked against the
+v1.0.0 tag of `NousResearch/hermes-agent` (`website/docs`, `hermes_cli/commands.py`, `hermes_cli/config_defaults.py`).
+Where the 1.0 release notes and the shipped code disagree, this hub follows the code.
+
+**Terminology.** Hermes 1.0 docs call profiles **agents** ("Agents were called profiles before, which is why the CLI
+manages them with `hermes profile`"). This hub says "agent" in prose and keeps the CLI spelling (`hermes profile ...`,
+`hermes -p <name>`). There is no `hermes agent` command.
+
 ## How to challenge this hub
 
 If any file here contradicts what `hermes --help` or the live docs say, **the live source

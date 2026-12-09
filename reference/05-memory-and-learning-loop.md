@@ -1,6 +1,6 @@
 # 05 — Memory & the Learning Loop
 
-*Source: installed `hermes-agent` skill v2.3.0, official README. Verify with `hermes memory status` and the [Memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory).*
+*Targets Hermes v1.0.0. Source: official README and docs at tag v1.0.0. Verify with `hermes memory status` and the [Memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory).*
 
 Hermes has three distinct long-term systems. Don't confuse them — they solve different problems.
 
@@ -15,7 +15,7 @@ hermes memory status
 hermes memory off
 ```
 
-Backends are pluggable: built-in, **Honcho** (dialectic user modeling), **Mem0**, and more.
+Backends are pluggable: the built-in memory, plus **memory-provider plugins** such as **Honcho** (dialectic user modeling), **Mem0**, Hindsight, Supermemory, OpenViking, Holographic, ByteRover and RetainDB. As of 1.0 none of the external providers ship in core: install one with `hermes plugins install <name>` (existing users were migrated automatically). Agents (CLI: profile) with separate homes do not share memory; use an external provider when agents must share it, and never point two running agents at one home.
 
 **What belongs in memory:** "User keeps approvals ON for all money flows." "Business email is
 GoDaddy IMAP, not M365." "Stripe amounts are in cents."
@@ -28,7 +28,7 @@ FTS5-backed full-text search across all past conversations in `state.db`. Effect
 (no aux-LLM). Three modes: discovery (by query), scroll (around a message), browse (recent).
 This is how the agent answers "where did we leave the cold-email agent?" without you
 repeating yourself. In-session it's automatic; the CLI surfaces sessions via
-`hermes sessions browse`.
+`hermes sessions browse`. `sessions.auto_prune` is **off by default** in 1.0 (deleting history is opt-in); while the key is unset, Hermes asks once when the disk holding `state.db` runs low.
 
 ## 3. Skills (procedural memory)
 

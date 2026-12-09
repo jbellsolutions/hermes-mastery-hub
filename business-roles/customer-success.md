@@ -53,4 +53,4 @@ Retention/repeat-purchase rate, review conversion, NPS/CSAT (if collected), chur
 ## Convert to a Hermes Skill
 `name: customer-success`, `description: "Use when onboarding customers, running check-ins,
 requesting reviews, or flagging churn risk for a small business (outbound gated)."` Save to
-`~/.hermes/skills/business/customer-success/SKILL.md`, `/reload-skills`.
+`~/.hermes/skills/business/customer-success/SKILL.md`, `/reload skills`.

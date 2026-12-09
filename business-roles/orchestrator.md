@@ -22,6 +22,8 @@ synthesize a final answer — without hoarding every credential.
 - Reviewing specialist outputs and synthesizing a unified deliverable.
 - Enforcing the `requires_approval_before` contract on delegated tasks.
 
+In Hermes 1.0 terms the orchestrator is the agent that owns the Kanban board; `../team/` shows this course's reference version (`chief`, with seven specialists including `qa`).
+
 ## Do NOT Use For
 - A single-agent setup (use operator/chief-of-staff instead).
 - Holding every specialist's credentials (anti-pattern — it must not).
@@ -30,7 +32,7 @@ synthesize a final answer — without hoarding every credential.
 ## Required Integrations (honest wiring table)
 | Capability | Needs | Hermes-native? | Status |
 |---|---|---|---|
-| Multiple specialist agents | profiles or containers (Level 2+) | Yes | ☐ |
+| Multiple specialist agents | agents (CLI: profiles) or containers (Level 2+) | Yes | ☐ |
 | Task routing | Control Room task bus **or** native `kanban` | Yes | ☐ |
 | Read the Control Room | the docs repo | Yes | ☐ |
 | Delegate subtasks (single agent) | `delegate_task` | Yes | ✅ |
@@ -70,4 +72,4 @@ Control Room. Grow into it; don't lead with it.
 `name: orchestrator`, `description: "Use when routing tasks across a team of specialist Hermes
 agents and synthesizing results (Control Room Level 3; routes only, never hoards credentials;
 enforces approval gates)."` Save to `~/.hermes/skills/business/orchestrator/SKILL.md`,
-`/reload-skills`.
+`/reload skills`.

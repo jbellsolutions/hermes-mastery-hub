@@ -59,4 +59,4 @@ Conversion rate of the asset, A/B win rate, revisions-to-approval, time-to-first
 ## Convert to a Hermes Skill
 `name: copywriter`, `description: "Use when writing long-form brand/marketing copy — landing
 pages, sales pages, ad creative, email sequences, VSL scripts (publishing gated)."` Save to
-`~/.hermes/skills/business/copywriter/SKILL.md`, `/reload-skills`.
+`~/.hermes/skills/business/copywriter/SKILL.md`, `/reload skills`.

@@ -5,20 +5,20 @@ Use this file to record evidence of progress—not vague impressions. Append one
 ## Current operating plan
 
 - **Primary outcome:**
-- **Current course module:**
+- **Current course day (1–14):**
+- **Agents installed:**
 - **Business roles currently live:**
 - **Personal use cases currently live:**
 - **Integrations actually wired and verified:**
 - **Next single action:**
 
-## 30-day plan
+## Course plan
 
-| Week | Outcome | Skill/workflow to build | Evidence it works |
+| Stage | Outcome | Agents / workflows | Evidence it works |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
+| Days 1–7 (fast path) | core team running | chief, qa, first specialist, daily brief | |
+| Days 8–14 | full one-person business team | all 8; revenue + content workflows | |
+| After | compounding | next skills, connections, routines | |
 
 ---
 

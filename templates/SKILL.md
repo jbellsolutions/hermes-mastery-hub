@@ -17,7 +17,7 @@ metadata:
   hewi333/Mom-n-Pop-Skills and shannhk/hermes-agent-control-room. A skill is Markdown + YAML
   frontmatter in a SKILL.md file. Do NOT add invented fields (no `triggers:`, no `tools:`, no
   TOML/JSON). Optional supporting files live in references/, templates/, scripts/, assets/.
-  Save this at ~/.hermes/skills/<category>/<your-skill-name>/SKILL.md then run /reload-skills.
+  Save this at ~/.hermes/skills/<category>/<your-skill-name>/SKILL.md then run /reload skills.
 -->
 
 ## Overview

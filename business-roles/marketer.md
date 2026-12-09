@@ -53,4 +53,4 @@ Open rate, click rate, unsubscribes, list growth, campaign → lead conversion.
 ## Convert to a Hermes Skill
 `name: marketer`, `description: "Use when planning marketing campaigns, drafting email/social
 content, or reporting on campaign performance."` Save to
-`~/.hermes/skills/business/marketer/SKILL.md`, `/reload-skills`.
+`~/.hermes/skills/business/marketer/SKILL.md`, `/reload skills`.
