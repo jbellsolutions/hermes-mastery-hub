@@ -67,6 +67,7 @@ computer-use providers, memory providers, chat platforms, secret sources and Des
 hermes plugins search <q> | browse | show <name>
 hermes plugins install <catalog-name | owner/repo> [--ref <40-char sha>] [--enable]
 hermes plugins enable|disable|list|update|remove|config <name>|doctor
+hermes plugins auto-update on|off   # since v1.0.4 plugins auto-update daily by default (plugins.auto_apply: true); see ref 21
 ```
 
 - **Catalog:** about 2,900 entries at v1.0.0 (the release notes say 2,918; `plugin-catalog/` holds 2,972 yaml files), every

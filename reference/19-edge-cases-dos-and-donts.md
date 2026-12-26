@@ -16,6 +16,7 @@ source file of each item) plus operator experience. Experience-based items are m
 8. **Use the credential vault for logins** so the model never sees passwords.
 9. **Cap spend before walking away:** `agent.max_turns` or `agent.run_budget_seconds`, `max_concurrent_children`,
    `max_in_progress_per_profile`, a cheap worker model. Subagents have no step cap by default in 1.0, so set `delegation.max_iterations` if you want one.
+   `/goal` runs up to `goals.max_turns` (250 since v1.0.4) before pausing: lower it on unattended agents.
 10. **Add `approvals.deny` rules** for force-push, `curl | sh`, mass delete — they hold even in YOLO.
 11. **Schedule `hermes backup`** and alert when it exits non-zero.
 12. **Use Tool Search + MCP `include` filters** once you have more than a few servers.

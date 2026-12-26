@@ -157,7 +157,7 @@ Code) as kanban workers are "not yet a paved path."
 ## Footguns
 
 - **Spend multiplies:** depth 3 × 3 children = 27 leaves, and subagents have **no step cap** unless you set `delegation.max_iterations`. Every loop tick and bot-chat delivery is a full turn.
-- `/goal`'s judge **fails open** — the turn budget (`goals.max_turns`, 20) is the real backstop.
+- `/goal`'s judge **fails open** — the turn budget (`goals.max_turns`, **250** since v1.0.4; it was 20 in v1.0.0) is the real backstop, so lower it for unattended agents.
 - Two gateways with `kanban.dispatch_in_gateway: true` on one board race for claims. Exactly one dispatcher.
 - Worker exit codes: 75 = rate-limited (requeued), 78 = bad credential/model (blocked first try).
   3 protocol violations auto-block a card. Linking a support card under a blocked parent deadlocks both.
