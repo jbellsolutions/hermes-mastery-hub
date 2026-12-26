@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased] — 2026-12-25 (what's new since 1.0: Hermes v1.0.1 → v1.1.1)
+
+Small refresh, not a new course. Stable target `v1.1.1` @ `4f19896848` (2026-12-24); see `SOURCE_LOCK.md`.
+
+**New reference**
+- `reference/21-whats-new-since-1.0.md`: cited change list v1.0.0 → v1.1.1 (11 tags), changed defaults, advisories,
+  unreleased signals on `main` (incl. the v1.1.1 delegation spend ceiling already removed again, `01d014afb4`).
+- `reference/22-plugin-catalog-shortlist.md`: rated catalog shortlist for persistent agents (pins, tiers, red flags).
+- `reference/23-x-and-community-signal.md`: maintainer posts on X, hackathon winners, open GitHub issue themes.
+- `reference/24-architecture-internals.md`: how gateway, sessions, hooks, plugins, approvals, Kanban, rooms and Desktop fit.
+
+**Fixes to existing files (now wrong for 1.1)**
+- Docs and installers moved to `hermesagent.com` (README, SOURCES, course/README, day-01, refs 00, 02, 05, 06, 13, 16);
+  Skills Hub page is now the Hermes Market; Termux uses the APT package, not `install.sh` (ref 02).
+- `goals.max_turns` default is 250 since v1.0.4, not 20 (refs 09, 17, 19, 20).
+- Plugins auto-update daily by default since v1.0.4 (`plugins.auto_apply: true`) (refs 18, 20).
+- skills.sh and ClawHub refused as skill sources since v1.1.0 (refs 04, 13).
+- Ref 18: Python Plugin SDK (beta), Desktop Plugin SDK, dashboard SDK deprecated, internal imports removed in v1.3.0.
+- `approvals.tools` per-tool policy added (refs 16, 19).
+- Execution on This Computer is a per-agent ask-once card since v1.1.0, not Off/Ask/Always (refs 16, 17, course day 13).
+- `maintenance/WEEKLY_UPDATE_CHECK.md`: last checked v1.1.1; docs path `apps/docs/content/en`; canary/rc tags use the
+  prefix form `canary.<stamp>-vX.Y.Z` since 2026-12-10; extra load-bearing facts to re-check.
+- `SOURCE_LOCK.md`, `SOURCES.md`, `README.md`: new pins and links.
+
 ## v3.0.0 — 2026-12-09 (targets Hermes Agent v1.0.0 "Olympus")
 
 Refresh from Hermes v0.21.7 (2026-10-12) to v1.0.0 (2026-12-08), the first release out of beta: v0.22.0–v0.22.7,

@@ -138,7 +138,7 @@ MCP process, run them as standalone gateways (multiplexing off for that agent) u
   [d: developer-guide/session-storage.md "Architecture Overview", "Other tables"]
 - **Durable input FIFO and owner fence:** `session_admissions` (queued → started → terminal; `unknown` on owner loss,
   never replayed) and the `runtime_epoch` row (the gateway captures it at boot and checks every write; only the
-  `gateway.lock` holder may bump it). This is why a crash never silently re-runs a half-finished tool (ref 21 §3).
+  process holding the agent's gateway lock file (flock) may bump it). This is why a crash never silently re-runs a half-finished tool (ref 21 §3).
   [same page]
 - **State compatibility gate:** a build that cannot read saved state refuses the takeover (`IncompatibleSavedState`);
   `persistence/sqlite/authority/state_compat.py`. This is what `hermes update --check-state-compat` checks (ref 21 §3).
