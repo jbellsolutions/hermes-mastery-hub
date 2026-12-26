@@ -16,6 +16,19 @@ For exact repository revisions and the observed build environment, see [`SOURCE_
 - **Skills Hub** — https://hermesagent.com/marketplace?kind=skills
   Skills catalog surface (verified to exist; catalog loads dynamically).
 
+### Added for the 2026-12 deep dive (read at tag `v1.1.1` @ 4f19896848, 2026-12-25)
+
+- Docs moved to `apps/docs/content/en/**` (Fumadocs) in v1.0.1; `website/docs` paths below are historical.
+  Read for refs 21–24: `developer-guide/{architecture, agent-loop, gateway-internals, gateway-local-sessions,
+  multiplexing-gateway, session-storage, cron-internals, middleware, observer-hooks, desktop-plugin-sdk,
+  hosted-profile-owners, plugins/sdk-guide}`, `user-guide/{security, mobile, desktop, bot-mode}`,
+  `user-guide/features/{plugins, plugin-catalog, hooks, kanban, goals, loops, heartbeat, tool-search, memory, skills,
+  extending-the-dashboard, execution-on-this-computer, delegation, cron}`, `getting-started/{official-domains, installation}`.
+- Source: `hermes_cli/config_defaults.py` (diffed against v1.0.0 and each 1.0.x tag), `plugin-catalog/`, file
+  existence checks for every path cited in ref 24.
+- Release pages v1.0.1 … v1.1.1; security advisories API; issues via `gh issue list`.
+- **X (read-only):** @NousResearch, @Teknium, @theemozilla, @yeahfortommy timelines 2026-10-26 → 2026-12-25 (ref 23).
+
 ### Added for v2.0.0 (read at `main` @ ee36aed, 2026-10-12)
 
 - `website/docs/user-guide/`: profiles, multi-profile-gateways, profile-distributions, which-file-does-what,
