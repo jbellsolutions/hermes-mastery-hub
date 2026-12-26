@@ -71,7 +71,7 @@ asking, make it a routine on Day 7.
 
 1. **Draft → approve → execute.** No agent sends, publishes, spends, merges, deploys or deletes without your yes.
 2. **Verify against the live source.** If a command here disagrees with `hermes <command> --help` or the
-   [official docs](https://hermes-agent.nousresearch.com/docs), the live source wins. Tell the coach so it can patch the
+   [official docs](https://hermesagent.com/docs), the live source wins. Tell the coach so it can patch the
    hub.
 3. **Evidence or it didn't happen.** Every Check is something you can see: a command's output, a card's state, a
    message on your phone.

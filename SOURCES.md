@@ -9,11 +9,11 @@ For exact repository revisions and the observed build environment, see [`SOURCE_
 
 ## A. Official Nous Research (highest authority)
 
-- **Hermes Agent docs** — https://hermes-agent.nousresearch.com/docs
+- **Hermes Agent docs** — https://hermesagent.com/docs
   Docs landing, structure, install commands, product positioning, canonical links.
 - **Hermes Agent source + README** — https://github.com/NousResearch/hermes-agent
   Product positioning, install one-liners, terminal backends, feature summary.
-- **Skills Hub** — https://hermes-agent.nousresearch.com/docs/skills
+- **Skills Hub** — https://hermesagent.com/marketplace?kind=skills
   Skills catalog surface (verified to exist; catalog loads dynamically).
 
 ### Added for v2.0.0 (read at `main` @ ee36aed, 2026-10-12)
@@ -65,7 +65,7 @@ For exact repository revisions and the observed build environment, see [`SOURCE_
 ## How to re-verify
 
 - CLI: `hermes --help`, `hermes <command> --help`, `hermes doctor`
-- Docs: browse https://hermes-agent.nousresearch.com/docs
+- Docs: browse https://hermesagent.com/docs
 - Source: read https://github.com/NousResearch/hermes-agent
 - Community repos: clone and read the SKILL.md files directly
 

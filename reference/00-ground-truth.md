@@ -24,7 +24,7 @@ claims to your agent creates painful failures because it may confidently act on 
 |---|---|
 | Installed `hermes-agent` skill (v2.3.0) on this machine | CLI reference, slash commands, config sections, toolsets, providers, durable systems |
 | `github.com/NousResearch/hermes-agent` README | Product positioning, install commands, terminal backends |
-| `hermes-agent.nousresearch.com/docs` | Docs structure and canonical links |
+| `hermesagent.com/docs` | Docs structure and canonical links |
 | `hewi333/Mom-n-Pop-Skills` (MIT) | Small-business owner-gated skill pattern, real SKILL.md files |
 | `shannhk/hermes-agent-control-room` (MIT) | Multi-agent Control Room architecture, task bus, level model |
 | Installed skill's linked references (`native-mcp.md`, `webhooks.md`) | MCP client + webhook subscription mechanics |

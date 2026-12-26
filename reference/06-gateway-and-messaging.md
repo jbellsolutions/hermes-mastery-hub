@@ -1,6 +1,6 @@
 # 06 — Gateway & Messaging Platforms
 
-*Targets Hermes v1.0.0. Source: official docs at tag v1.0.0, Mom-n-Pop case study. Verify with `hermes gateway --help` and the [Messaging docs](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/).*
+*Targets Hermes v1.0.0. Source: official docs at tag v1.0.0, Mom-n-Pop case study. Verify with `hermes gateway --help` and the [Messaging docs](https://hermesagent.com/docs/user-guide/messaging/).*
 
 The gateway is what lets the *same* agent run on messaging platforms with full tool access.
 This is the backbone of every business use case: the Mom-n-Pop team ran a real service

@@ -1,6 +1,6 @@
 # 05 — Memory & the Learning Loop
 
-*Targets Hermes v1.0.0. Source: official README and docs at tag v1.0.0. Verify with `hermes memory status` and the [Memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory).*
+*Targets Hermes v1.0.0. Source: official README and docs at tag v1.0.0. Verify with `hermes memory status` and the [Memory docs](https://hermesagent.com/docs/user-guide/features/memory).*
 
 Hermes has three distinct long-term systems. Don't confuse them — they solve different problems.
 

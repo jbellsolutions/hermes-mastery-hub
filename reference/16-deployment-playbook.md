@@ -10,7 +10,7 @@
 
 | Target | Best for | Install | Runs the gateway as | Updates |
 |---|---|---|---|---|
-| **Laptop + Desktop app** | Personal agent, building and testing | Signed DMG (Apple Silicon) / Windows MSIX, or `curl -fsSL https://hermes-agent.nousresearch.com/install.sh \| bash` then `hermes desktop` | New installs and Desktop onboarding start Hermes at login by default (opt out in setup or Settings → System → Startup); manual: `hermes gateway install` → launchd / systemd user / Windows Scheduled Task | Desktop update control (waits for in-flight chats), or `hermes update` |
+| **Laptop + Desktop app** | Personal agent, building and testing | Signed DMG (Apple Silicon) / Windows MSIX, or `curl -fsSL https://hermesagent.com/install.sh \| bash` then `hermes desktop` | New installs and Desktop onboarding start Hermes at login by default (opt out in setup or Settings → System → Startup); manual: `hermes gateway install` → launchd / systemd user / Windows Scheduled Task | Desktop update control (waits for in-flight chats), or `hermes update` |
 | **VPS (systemd)** | Always-on business agents you reach from Slack/Telegram | Run the installer **as the service user**, then `hermes doctor` | `hermes gateway install` + `sudo loginctl enable-linger $USER` (preferred) or `sudo hermes gateway install --system` | `hermes update` (waits for in-flight work, restarts when idle) |
 | **Docker / compose** | Repeatable client deploys, many agents (CLI: profiles) per container | `docker run -it --rm -v ~/.hermes:/opt/data nousresearch/hermes-agent setup` | s6 inside the container (one slot per agent) | Pull + recreate. **Never `hermes update` inside a container** (exit 2) |
 | **Cloud computer w/ GUI** (Orgo-style, or a VPS with a desktop) | Agents that need a real browser, logins, computer use | Same as VPS; add **Bot Screen**: `hermes computer-use screen install` / `start` | Same as VPS | Same as VPS |
@@ -26,7 +26,7 @@ open screen with a browser; 8 GB is comfortable. Idle screens stop after 30 minu
 
 ```bash
 # 1. as the service user, not root
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 source ~/.bashrc
 hermes doctor
 

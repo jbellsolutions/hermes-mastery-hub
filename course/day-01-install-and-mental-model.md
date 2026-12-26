@@ -16,7 +16,7 @@
 **New to Hermes**
 1. Install with the Desktop app from the official site, or in a terminal:
    ```bash
-   curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+   curl -fsSL https://hermesagent.com/install.sh | bash
    ```
 2. Run `hermes setup`. It asks one question: **How do you want to power Hermes?** Pick **Free** to start with no account and no key (the free `nous/welcome` model, once per OS user, interactive terminal only), or sign in to Nous Portal, or use your own key or subscription. You can change models later with `hermes model`.
 3. Leave **Run Hermes in the background at login** on. That's what lets your team keep working after a reboot. (Opt out later in Settings → System → Startup.)

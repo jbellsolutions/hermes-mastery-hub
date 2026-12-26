@@ -6,7 +6,7 @@ Hermes has a large and fast-moving community ecosystem. Discovery is useful; ins
 
 ### Official surfaces
 
-- **Skills Hub:** https://hermes-agent.nousresearch.com/docs/skills
+- **Skills Hub:** https://hermesagent.com/marketplace?kind=skills
 - **Hermes repository:** https://github.com/NousResearch/hermes-agent
 - **Issues and discussions through GitHub:** https://github.com/NousResearch/hermes-agent/issues
 - **Nous Research Discord:** https://discord.gg/NousResearch

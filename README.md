@@ -103,7 +103,7 @@ Known limitations and validation boundaries are in [`KNOWN_LIMITATIONS.md`](KNOW
 ## Verify anything
 
 If a command or feature here differs from what `hermes <command> --help` or the
-[official docs](https://hermes-agent.nousresearch.com/docs) say, **the live source wins** —
+[official docs](https://hermesagent.com/docs) say, **the live source wins** —
 patch the hub. This is a cited snapshot, not a replacement for the source of truth.
 
 ## License
