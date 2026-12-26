@@ -12,6 +12,8 @@ Hermes has a large and fast-moving community ecosystem. Discovery is useful; ins
 - **Nous Research Discord:** https://discord.gg/NousResearch
 
 The Skills Hub catalog loads dynamically. This research verified that the surface exists but did **not** claim a stable catalog count or successfully crawl a catalog API.
+As of v1.1.0 Hermes refuses skills.sh and ClawHub as sources; use GitHub `owner/repo/path` identifiers, LobeHub, or
+your own taps (`apps/docs/content/en/user-guide/features/skills.md` at v1.1.1). Community plugin signal: ref 22 and 23.
 
 ### CLI discovery (verify syntax on your installed version)
 

@@ -45,6 +45,12 @@ hermes skills publish PATH    # publish your own to the registry
 hermes skills tap add REPO    # add a GitHub repo as a skill source
 ```
 
+**Since v1.1.0 the skills.sh directory and ClawHub are refused as sources** (search, install, inspect, snapshot import and
+updates), and a revoked-skills list blocks named skills even when installed. Skills you already installed from them stay
+but get no updates. Install from GitHub instead: `hermes skills install owner/repo/path-to-skill`.
+[RN v1.1.0 "You may need to act"; `apps/docs/content/en/user-guide/features/skills.md` at v1.1.1] The Skills Hub web
+page now redirects to the Hermes Market (`hermesagent.com/marketplace?kind=skills`, checked 2026-12-25).
+
 In-session: `/<skill-name>` loads one; `/skills` searches/installs; `/reload skills`
 re-scans `~/.hermes/skills/` after you add files.
 
