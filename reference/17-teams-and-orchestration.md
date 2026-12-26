@@ -90,7 +90,7 @@ hermes kanban swarm ...            # workers → verifier → synthesizer
   for login, 2FA, CAPTCHA or payment.
 - **Execution on This Computer** (Settings → Machines → Your computer, **off by default**): lets a remote, SSH or Hermes
   Cloud agent run `terminal`, `read_file`, `write_file`, `patch` and `search_files` on the computer where Desktop is open
-  (`device="user"`). Modes: Off, Ask every time, Always allow. Desktop-only; dangerous-command approvals still apply.
+  (`device="user"`). Since v1.1.0: a per-agent On/Off switch set by a one-time "Let <agent> use this computer?" card (the old machine-wide Off / Ask every time / Always allow modes are gone; ref 21 §7). Desktop-only; dangerous-command approvals still apply.
 
 ## 4. Group chats with multiple bots (Telegram/Discord)
 

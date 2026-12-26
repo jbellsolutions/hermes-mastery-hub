@@ -18,6 +18,8 @@ source file of each item) plus operator experience. Experience-based items are m
    `max_in_progress_per_profile`, a cheap worker model. Subagents have no step cap by default in 1.0, so set `delegation.max_iterations` if you want one.
    `/goal` runs up to `goals.max_turns` (250 since v1.0.4) before pausing: lower it on unattended agents.
 10. **Add `approvals.deny` rules** for force-push, `curl | sh`, mass delete — they hold even in YOLO.
+    **And (v1.1.0+) per-tool rules in `approvals.tools`** for non-terminal tools, e.g. `send_message: ask`,
+    `"send_message(target=discord:*)": deny`; strictest rule wins; preview with `hermes approvals test` (ref 21 §6).
 11. **Schedule `hermes backup`** and alert when it exits non-zero.
 12. **Use Tool Search + MCP `include` filters** once you have more than a few servers.
 13. **Template with agent distributions** (`hermes profile install`), test-install from a local folder before pushing.

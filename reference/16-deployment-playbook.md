@@ -87,8 +87,11 @@ After Hermes updates, `hermes slack manifest --write` regenerates the manifest t
   per-user session); it is refused in shared groups and threads. Turning it off needs no admin. `/new` and `/resume` start
   the next conversation with approvals back on. Paid-tool spend limits still ask under YOLO.
 - **Execution on This Computer** (Settings → Machines → Your computer, **off by default**): lets a remote, SSH or Hermes Cloud
-  agent run `terminal` and file tools on the computer where Desktop is open. Choose Off, Ask every time, or Always allow.
+  agent run `terminal` and file tools on the computer where Desktop is open. **Since v1.1.0 it is per agent:** the first time a remote agent reaches for your computer a card asks "Let <agent> use this computer?" (Allow / Don't allow); an earlier machine-wide Off / Ask / Always choice is not carried over. Commands still go through approvals. [`apps/docs/content/en/user-guide/features/execution-on-this-computer.md` at v1.1.1; RN v1.1.0, #172397]
 - `approvals.deny: [...]` globs block commands **even in YOLO**. Add force-push, pipe-to-shell, `rm -rf` patterns.
+- (v1.1.0+) `approvals.tools` sets allow / ask / deny per tool (messages, file writes, browser, MCP), optionally per
+  argument; the strictest matching rule wins and a malformed rule blocks. `/approvals preapproved` runs a chat on
+  already-approved actions only (classic CLI + messaging). [`apps/docs/content/en/user-guide/security.md` at v1.1.1]
 - `hermes approvals suggest` turns your approval history into allowlist proposals.
 - `skills.write_approval` / `memory.write_approval` stage the agent's self-edits for review.
 

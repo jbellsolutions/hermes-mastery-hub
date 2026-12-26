@@ -27,7 +27,7 @@
    - **This computer**: fine if it is always on and always online.
    - **An always-on box you own** (a Mac mini or a VPS): follow the VPS recipe in reference 16.
    - **Hermes Cloud**: Settings → Backup & Transfer → Transfer to Hermes Cloud, or `hermes cloud transfer --new <name>`, which states the daily cost before it runs. Then turn bots back on one at a time, and unpause routines.
-4. If the team lives elsewhere but you want it to work on files on your laptop, turn on **Execution on This Computer** set to **Ask every time**, and test one harmless command.
+4. If the team lives elsewhere but you want it to work on files on your laptop, ask the remote agent to do one harmless thing on your laptop; Hermes (v1.1.0+) shows a one-time **Let <agent> use this computer?** card: choose **Allow** for that agent only, and keep command approvals on.
 
 ## Check
 - A restored copy runs. You've seen it, not assumed it.
