@@ -84,7 +84,7 @@ All from `hermes_cli/config_defaults.py` at the two tags (`git diff v1.0.0 v1.1.
 | `compression.codex_responses_native` | false | **"auto"** | Codex sign-ins compact on OpenAI's side. |
 | `lsp.enabled` / `lsp.install_strategy` | true / auto | **false / manual** | A saved `lsp.enabled: true` is reset once [RN1.1.0 §Changed defaults]. |
 | `agent.offline_wait_minutes` | (absent) | **360** | A dropped network pauses the turn for up to 6 h instead of failing it. |
-| `delegation.max_tasks_per_call` / `max_cost_usd_per_call` | (absent) | **0 / 0** | New: queue large fan-outs in a rolling window and cap their USD cost (0 = off). |
+| `delegation.max_tasks_per_call` / `max_cost_usd_per_call` | (absent) | **0 / 0** | New in v1.1.1: queue large fan-outs in a rolling window and cap their USD cost (0 = off). **Already removed again on `main`** (`01d014afb4`, 2026-12-25): do not build on them. |
 | `approvals.tools` | (absent) | **{}** | Per-tool allow/ask/deny map; no rules by default. |
 | `approvals.shared_chat_always` | (absent) | true | Set `false` to drop **Always** from shared-chat approvals. |
 | `privacy.private_account_usage` | (absent) | false | Keep account usage private in shared chats. |
@@ -146,6 +146,10 @@ All from `hermes_cli/config_defaults.py` at the two tags (`git diff v1.0.0 v1.1.
 - **Worktree isolation follow-ups** restore the subagent's own copy. (#175014)
 - **Rolling window + spend ceiling (v1.1.1):** `delegation.max_tasks_per_call` queues more tasks than the concurrency
   limit; `delegation.max_cost_usd_per_call` stops queued starts past a USD ceiling. [RN1.1.1; src: hermes_cli/config_defaults.py]
+  **Removed on `main` one day later** (commit `01d014afb4525ede36cb2043d2de82342c75236d`, 2026-12-25, "refactor(delegation):
+  remove queued fan-outs and the spend ceiling"): the commit says the ceiling counted unknown-price and subscription
+  routes as $0 so it "could silently never trigger", and `max_concurrent_children` is again the hard limit (a longer
+  list is refused). Expect both keys to be gone in v1.2.0; keep using `max_concurrent_children` and a cost plugin.
 - Docs also describe `delegation.subagent_auto_approve`, `delegation.worktree_isolation`, `fail_fast` groups and an
   `effect_fence` that refuses tools. [src: apps/docs/content/en/user-guide/features/delegation.md]
 
@@ -242,7 +246,8 @@ write approval, when a save reaches the prompt), `getting-started/official-domai
 Signals only (commit subjects from `git log v1.1.1..origin/main`, fetched 2026-12-25): a **"Hermes Light"** desktop
 package published on canaries with self-update; a single "follow-through" prompt block replacing tool-use enforcement
 (also for Claude); session_search listing later prompts the first match misses; open chats told what changed in saved
-memory; cron offering to repeat a finished task on a schedule; browser listing a page with refs and click/fill by ref.
+memory; cron offering to repeat a finished task on a schedule; browser listing a page with refs and click/fill by ref. **Delegation fan-out queue and
+spend ceiling (new in v1.1.1) removed again** (`01d014afb4`, see section 5).
 v1.1.1's notes say the next curated notes ship with **v1.2.0**. Treat all of this as unreleased.
 
 ## 13. Course corrections this triggered in the hub
