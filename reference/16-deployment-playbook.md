@@ -10,7 +10,7 @@
 
 | Target | Best for | Install | Runs the gateway as | Updates |
 |---|---|---|---|---|
-| **Laptop + Desktop app** | Personal agent, building and testing | Signed DMG (Apple Silicon) / Windows MSIX, or `curl -fsSL https://hermes-agent.nousresearch.com/install.sh \| bash` then `hermes desktop` | New installs and Desktop onboarding start Hermes at login by default (opt out in setup or Settings → System → Startup); manual: `hermes gateway install` → launchd / systemd user / Windows Scheduled Task | Desktop update control (waits for in-flight chats), or `hermes update` |
+| **Laptop + Desktop app** | Personal agent, building and testing | Signed DMG (Apple Silicon) / Windows MSIX, or `curl -fsSL https://hermesagent.com/install.sh \| bash` then `hermes desktop` | New installs and Desktop onboarding start Hermes at login by default (opt out in setup or Settings → System → Startup); manual: `hermes gateway install` → launchd / systemd user / Windows Scheduled Task | Desktop update control (waits for in-flight chats), or `hermes update` |
 | **VPS (systemd)** | Always-on business agents you reach from Slack/Telegram | Run the installer **as the service user**, then `hermes doctor` | `hermes gateway install` + `sudo loginctl enable-linger $USER` (preferred) or `sudo hermes gateway install --system` | `hermes update` (waits for in-flight work, restarts when idle) |
 | **Docker / compose** | Repeatable client deploys, many agents (CLI: profiles) per container | `docker run -it --rm -v ~/.hermes:/opt/data nousresearch/hermes-agent setup` | s6 inside the container (one slot per agent) | Pull + recreate. **Never `hermes update` inside a container** (exit 2) |
 | **Cloud computer w/ GUI** (Orgo-style, or a VPS with a desktop) | Agents that need a real browser, logins, computer use | Same as VPS; add **Bot Screen**: `hermes computer-use screen install` / `start` | Same as VPS | Same as VPS |
@@ -26,7 +26,7 @@ open screen with a browser; 8 GB is comfortable. Idle screens stop after 30 minu
 
 ```bash
 # 1. as the service user, not root
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 source ~/.bashrc
 hermes doctor
 
@@ -87,8 +87,11 @@ After Hermes updates, `hermes slack manifest --write` regenerates the manifest t
   per-user session); it is refused in shared groups and threads. Turning it off needs no admin. `/new` and `/resume` start
   the next conversation with approvals back on. Paid-tool spend limits still ask under YOLO.
 - **Execution on This Computer** (Settings → Machines → Your computer, **off by default**): lets a remote, SSH or Hermes Cloud
-  agent run `terminal` and file tools on the computer where Desktop is open. Choose Off, Ask every time, or Always allow.
+  agent run `terminal` and file tools on the computer where Desktop is open. **Since v1.1.0 it is per agent:** the first time a remote agent reaches for your computer a card asks "Let <agent> use this computer?" (Allow / Don't allow); an earlier machine-wide Off / Ask / Always choice is not carried over. Commands still go through approvals. [`apps/docs/content/en/user-guide/features/execution-on-this-computer.md` at v1.1.1; RN v1.1.0, #172397]
 - `approvals.deny: [...]` globs block commands **even in YOLO**. Add force-push, pipe-to-shell, `rm -rf` patterns.
+- (v1.1.0+) `approvals.tools` sets allow / ask / deny per tool (messages, file writes, browser, MCP), optionally per
+  argument; the strictest matching rule wins and a malformed rule blocks. `/approvals preapproved` runs a chat on
+  already-approved actions only (classic CLI + messaging). [`apps/docs/content/en/user-guide/security.md` at v1.1.1]
 - `hermes approvals suggest` turns your approval history into allowlist proposals.
 - `skills.write_approval` / `memory.write_approval` stage the agent's self-edits for review.
 

@@ -85,3 +85,29 @@ When refreshing the hub:
   `skills list` per agent.
 - **Not verified:** Desktop/Webapp UI labels (taken from the release notes and docs), live model behavior, live
   messaging delivery, Hermes Cloud pricing (not documented).
+
+---
+
+# Source Lock — 2026-12 deep-dive snapshot (unreleased; branch `research/2026-12-hermes-deep-dive`)
+
+- **Research timestamp:** 2026-12-25 (America/New_York)
+- **Stable target:** tag `v1.1.1` @ `4f19896848cf7d09d934ec99c12f1c2e6c7de6ec` (2026-12-24). Source and docs read from a
+  `git archive v1.1.1` export, docs under `apps/docs/content/en/**` (464 pages).
+- **Also pinned:** `v1.1.0` "The Marquee Release" @ `064c0c9df2d1df27a813b5978bcd11fd757dcb2d` (2026-12-23);
+  `v1.0.8` @ `a6a705983d77be85fa50121eb5f7768f4f6c321d`; diff baseline `v1.0.0` @ `2e0157dd930767521e3f9ed1a7f61a7b59a0576d`.
+- **Unreleased `main` looked at:** `origin/main` @ `c36f9ca47c75c64834ac01e21df42609f42c6b3f` (2026-12-25, 283 commits
+  after v1.1.1). Used only for "signals" in refs 21 §12 and 23 §2, never for stable claims.
+- **Plugin catalog:** `plugin-catalog/*.yaml` at `v1.1.1` (3,334 entries + `removed.yaml`). Every plugin row in ref 22
+  carries its own pinned 40-hex `sha` from its YAML; repo stars/licence/archived from `gh api repos/<owner>/<repo>` on
+  2026-12-25 (live, not pinned).
+- **Release notes:** `gh release view <tag> -R NousResearch/hermes-agent` for v1.0.1 … v1.1.1 (read 2026-12-25).
+- **Advisories:** `gh api repos/NousResearch/hermes-agent/security-advisories` (2026-12-25): GHSA-jhq9-2fj9-wjvq (1.0.1),
+  GHSA-rfch-f32v-386j (0.23.4), GHSA-8hwc-9vw4-p6q9 (0.21.1), GHSA-p22p-9ph6-gmrh (0.23.2) = patched versions.
+- **Live, not pinned:** docs at https://hermesagent.com/docs (moved from `hermes-agent.nousresearch.com`, which now 301s
+  there; checked with `curl -I` 2026-12-25); Skills Hub page redirects to https://hermesagent.com/marketplace?kind=skills;
+  X posts from @NousResearch, @Teknium, @theemozilla, @yeahfortommy (read-only, 2026-12-25; URLs in ref 23); GitHub
+  issues (Discussions are disabled on the repo).
+- **Local install observed (read-only):** `~/.hermes/hermes-agent` checkout detached at `v1.1.0` (`064c0c9df2`); only
+  `git fetch --tags` was run against it.
+- **Not verified:** Desktop/Mobile UI behaviour (from docs and release notes), live model behaviour, plugin code itself
+  (catalog metadata and repo signals only), the Nous Discord, Teknium posts before 2026-11-25 beyond one keyword search.

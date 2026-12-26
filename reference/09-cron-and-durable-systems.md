@@ -69,7 +69,7 @@ orchestrator is woken by `notify+wake` subscriptions. Single board per host (age
 - `/loop` re-runs a prompt on a timer or self-paced inside one session (`loops.max_ticks` 100; `--forever` lifts the cap,
   `--later` skips the immediate first run, `--times N`, `--until <cond>`). **`/heartbeat` and `/hb` are retired into
   `/loop`**: `/heartbeat every 10m X` is now `/loop 10m X --later --forever`. For overnight or unattended schedules use cron.
-- `/goal` judge-driven loop in one session (`goals.max_turns` 20; the judge fails open). Add deterministic **quality gates**
+- `/goal` judge-driven loop in one session (`goals.max_turns` **250** since v1.0.4, was 20 in v1.0.0; the judge fails open: set your own cap for unattended goals). Add deterministic **quality gates**
   with `/goal gate add <command>` (the command must exit 0 before the goal can complete) and, new in 1.0,
   `/goal gate add --freeze <path> <command>` so the agent cannot pass a gate by editing the files it checks. On messaging
   platforms, adding a gate needs a gateway admin.

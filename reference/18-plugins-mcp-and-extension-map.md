@@ -5,6 +5,12 @@
 `features/tool-search.md`, `features/hooks.md`, `developer-guide/middleware.md`, `features/context-files.md`,
 `reference/toolsets-reference.md`, `plugin-catalog/` (tag v1.0.0). Commands confirmed in `website/docs/reference/cli-commands.md` and `hermes_cli/` at v1.0.0.*
 
+> **Updated for v1.1.x (2026-12-25):** new Python plugins should use the **Python Plugin SDK** (`hermes_sdk`, API
+> `0.1.0-beta`; `register(ctx)` still works but is deprecated for new plugins). Desktop UI goes through the **Desktop Plugin
+> SDK** (`@hermes/plugin-sdk`, `$HERMES_HOME/desktop-plugins/<id>/plugin.js`); the web dashboard plugin surface is
+> deprecated and slated for removal. Old internal imports (`hermes_state` etc.) are removed in v1.3.0. Plugins auto-update
+> daily by default since v1.0.4. Catalog: 3,334 entries at v1.1.1. See refs 21, 22 and 24 for details and citations.
+
 ## Which one do I reach for?
 
 | You want… | Use | Lives in |
@@ -67,6 +73,7 @@ computer-use providers, memory providers, chat platforms, secret sources and Des
 hermes plugins search <q> | browse | show <name>
 hermes plugins install <catalog-name | owner/repo> [--ref <40-char sha>] [--enable]
 hermes plugins enable|disable|list|update|remove|config <name>|doctor
+hermes plugins auto-update on|off   # since v1.0.4 plugins auto-update daily by default (plugins.auto_apply: true); see ref 21
 ```
 
 - **Catalog:** about 2,900 entries at v1.0.0 (the release notes say 2,918; `plugin-catalog/` holds 2,972 yaml files), every

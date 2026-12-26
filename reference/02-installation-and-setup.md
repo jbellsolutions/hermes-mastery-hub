@@ -4,14 +4,14 @@
 
 ## Install (pick one)
 
-**Shell installer (Linux / macOS / WSL2 / Termux)** — sets up uv, Python 3.11, Node.js, ripgrep, ffmpeg, and the launcher:
+**Shell installer (Linux / macOS / WSL2)** (Android/Termux uses the signed Termux APT package instead; "The desktop/server scripts are not the Termux installation path", `apps/docs/content/en/getting-started/installation.md` at v1.1.1) — sets up uv, Python 3.11, Node.js, ripgrep, ffmpeg, and the launcher:
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 **Windows (native, PowerShell)** — installs everything incl. a portable Git Bash:
 ```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 ```
 
 **Desktop app (macOS Apple Silicon / Windows 11):** signed DMG or MSIX from the website — bundles the CLI and the GUI.

@@ -8,6 +8,12 @@ your own Hermes agent*, so the agent coaches you while you build.
 > are called **agents**, Hermes stays on (starts at login, restarts politely), and teams get gateway-run group chats,
 > an Inbox for routines and crash-proof subagents. Coming from hub v2? Read
 > [`reference/20-whats-new-in-1.0.md`](reference/20-whats-new-in-1.0.md) and [`CHANGELOG.md`](CHANGELOG.md).
+>
+> **Running Hermes 1.1?** (current stable: v1.1.1, 2026-12-24) Read
+> [`reference/21-whats-new-since-1.0.md`](reference/21-whats-new-since-1.0.md) first: `/goal` now runs up to 250 turns,
+> plugins auto-update, Hermes proposes routines, per-tool approvals, Hermes Mobile, and docs moved to `hermesagent.com`.
+> Plugin picks: [`22`](reference/22-plugin-catalog-shortlist.md); maintainer signal: [`23`](reference/23-x-and-community-signal.md);
+> internals: [`24`](reference/24-architecture-internals.md).
 
 ## Quick start
 
@@ -57,7 +63,7 @@ See [`team/README.md`](team/README.md) and [`team/ROSTER.md`](team/ROSTER.md).
 |---|---|
 | `course/` | 14 daily lessons (Learn → Do → Check → Artifact); days 1–7 are the fast path |
 | `team/` | The eight-agent team: roster, workflows, connections map, one distribution per agent, shared starter skills, installer |
-| `reference/` | 21 grounded docs, including **20 what's new in 1.0** (cited, with course corrections and default changes) |
+| `reference/` | 25 grounded docs, including **20 what's new in 1.0**, **21 what's new since 1.0** (to v1.1.1), **22 plugin shortlist**, **23 X and community signal**, **24 architecture internals** |
 | `business-roles/` | 13 deep role cards, mapped onto the eight agents |
 | `personal-use-cases/` | 8 personal patterns |
 | `case-studies/` | Mom-n-Pop small business, multi-agent Control Room, Master Class study guide |
@@ -103,7 +109,7 @@ Known limitations and validation boundaries are in [`KNOWN_LIMITATIONS.md`](KNOW
 ## Verify anything
 
 If a command or feature here differs from what `hermes <command> --help` or the
-[official docs](https://hermes-agent.nousresearch.com/docs) say, **the live source wins** —
+[official docs](https://hermesagent.com/docs) say, **the live source wins** —
 patch the hub. This is a cited snapshot, not a replacement for the source of truth.
 
 ## License

@@ -90,7 +90,7 @@ hermes kanban swarm ...            # workers → verifier → synthesizer
   for login, 2FA, CAPTCHA or payment.
 - **Execution on This Computer** (Settings → Machines → Your computer, **off by default**): lets a remote, SSH or Hermes
   Cloud agent run `terminal`, `read_file`, `write_file`, `patch` and `search_files` on the computer where Desktop is open
-  (`device="user"`). Modes: Off, Ask every time, Always allow. Desktop-only; dangerous-command approvals still apply.
+  (`device="user"`). Since v1.1.0: a per-agent On/Off switch set by a one-time "Let <agent> use this computer?" card (the old machine-wide Off / Ask every time / Always allow modes are gone; ref 21 §7). Desktop-only; dangerous-command approvals still apply.
 
 ## 4. Group chats with multiple bots (Telegram/Discord)
 
@@ -157,7 +157,7 @@ Code) as kanban workers are "not yet a paved path."
 ## Footguns
 
 - **Spend multiplies:** depth 3 × 3 children = 27 leaves, and subagents have **no step cap** unless you set `delegation.max_iterations`. Every loop tick and bot-chat delivery is a full turn.
-- `/goal`'s judge **fails open** — the turn budget (`goals.max_turns`, 20) is the real backstop.
+- `/goal`'s judge **fails open** — the turn budget (`goals.max_turns`, **250** since v1.0.4; it was 20 in v1.0.0) is the real backstop, so lower it for unattended agents.
 - Two gateways with `kanban.dispatch_in_gateway: true` on one board race for claims. Exactly one dispatcher.
 - Worker exit codes: 75 = rate-limited (requeued), 78 = bad credential/model (blocked first try).
   3 protocol violations auto-block a card. Linking a support card under a blocked parent deadlocks both.
